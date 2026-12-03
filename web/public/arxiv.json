@@ -196312,5 +196312,624 @@
         "submit_date": "2026-11-27",
         "relevant": false,
         "indexed_date": "2026-12-01"
+    },
+    "http://arxiv.org/abs/2612.02355v1": {
+        "title": "Deterministic Gossiping and Sparse Reporting in Directed Radio Networks",
+        "link": "http://arxiv.org/abs/2612.02355v1",
+        "abstract": "We study deterministic gossiping with unrestricted packets in strongly connected directed radio networks with unknown topology and no collision detection. For polynomially bounded identifiers, our protocol bounds the round count by the smaller of the four-thirds power of the station count and the three-fifths power of the product of the station and arc counts, up to polylogarithmic factors. It achieves this bound without knowing the arc count. Replaying transmission decisions lets receivers publish acknowledgments in parallel and eliminates a scan of the identifier range. In linearly sparse networks the resulting exponent is six-fifths. We also give a deterministic protocol that publishes one genuine witness per distinct key even when several stations propose the same key. When the key count lies between one and the station count, the round bound is the station count times the square root of the key count, up to polylogarithmic factors. The key count may be unknown. Routes recovered from marked stations' reports certify a gathering tree. Gossiping can then adapt between learning incoming layers and delivering the records of stations still outside the tree.",
+        "authors": [
+            "Qin Xin"
+        ],
+        "categories": [
+            "cs.DC"
+        ],
+        "id": "http://arxiv.org/abs/2612.02355v1",
+        "submit_date": "2026-12-01",
+        "relevant": false,
+        "indexed_date": "2026-12-03"
+    },
+    "http://arxiv.org/abs/2612.02170v1": {
+        "title": "Robust Binary-Compressed Communication in Distributed Learning and the Optimality of SignSGD",
+        "link": "http://arxiv.org/abs/2612.02170v1",
+        "abstract": "Large-scale machine learning (ML) models are often trained in a distributed fashion, bringing in classic distributed computing problems such as network bandwidth and fault tolerance. Bridging compression and robustness in distributed learning remains underexplored. Binary compression is the extreme case where each worker sends 1 bit per coordinate. In ML, SignSGD implements this strategy: each worker sends the signs of its gradient, and the server returns a coordinate-wise aggregate of these signs, usually their majority vote. It is well known that SignSGD offers some form of fault tolerance, but the extent to which it is Byzantine fault tolerant has so far been only partially answered through additional assumptions. We prove that majority vote over sign vectors is (i) a robust aggregation rule against omniscient, colluding adversaries controlling $f$ of the $n$ workers for every $f < n/2$, with no assumption on the inputs, and (ii) an optimal aggregator when inputs and outputs are binary vectors. As a consequence, (iii) SignSGD with majority vote is Byzantine fault tolerant. Our analysis leverages the robustness coefficient $κ^\\star(\\cdot)$ of Bareilles et al. (PODC 2026). With deterministic tie-breaking, majority vote has $κ^\\star(\\mathrm{MV}) = \\frac{n-1}{n-2f+1}$ for odd $n$ and $\\frac{n}{n-2f}$ for even $n$, matching the universal lower bound $\\frac{f}{n-2f}$ at $f = \\frac{n-1}{2}$ for odd $n$. No deterministic rule with binary inputs and outputs does better. Hence an odd number of workers is preferable, and the cost of one-bit aggregation is largest when there are few adversaries. Finally, majority vote can be wrong in a coordinate only if at least a fraction $1/(κ^\\star(\\mathrm{MV})+1)$ of the honest workers is wrong there; under the assumptions of Bernstein et al. (2018), this yields convergence with no assumption on the shape of the gradient noise.",
+        "authors": [
+            "Hallison Paz",
+            "Arthur Danjou",
+            "El Mahdi El Mhamdi"
+        ],
+        "categories": [
+            "cs.DC",
+            "cs.LG"
+        ],
+        "id": "http://arxiv.org/abs/2612.02170v1",
+        "submit_date": "2026-12-01",
+        "relevant": false,
+        "indexed_date": "2026-12-03"
+    },
+    "http://arxiv.org/abs/2612.01757v1": {
+        "title": "API-driven Physical Prototypes",
+        "link": "http://arxiv.org/abs/2612.01757v1",
+        "abstract": "Virtual prototyping has become a cornerstone of modern HW/SW co-design, enabling early software development and system evaluation without relying on physical hardware. However, virtual prototypes reach their limits in scenarios where no cycle-accurate model is available, simulation time would be prohibitively long or the complete system context - including peripherals, memories and real-world I/O - cannot be adequately modeled. In such cases, physical prototypes (PPs) remain indispensable for accurate performance analysis. Yet, accessing and integrating physical prototypes into development workflows is often cumbersome, lacking the simplicity, reproducibility and scalability that engineers have come to expect from virtual prototyping environments. This work presents an API-driven approach that makes access to physical prototypes as seamless as working with virtual ones. By abstracting hardware access behind a uniform, strongly typed interface, we enable consistent integration, reproducible test execution and scalable deployment of physical prototype setups. The proposed solution integrates seamlessly into the established SUNRISE framework, allowing development teams to transparently switch between virtual and physical targets without changing their tooling or workflows. We demonstrate how this approach closes the gap between virtual and physical prototyping and lowers the barrier to incorporating physical hardware into automated evaluation pipelines.",
+        "authors": [
+            "Axel Sauer",
+            "Tim Kraus",
+            "Ingo Feldner"
+        ],
+        "categories": [
+            "cs.DC",
+            "eess.SY"
+        ],
+        "id": "http://arxiv.org/abs/2612.01757v1",
+        "submit_date": "2026-12-01",
+        "relevant": false,
+        "indexed_date": "2026-12-03"
+    },
+    "http://arxiv.org/abs/2611.37101v2": {
+        "title": "FedRCA: Rank-Conjugate Adaptation for Heterogeneous-Rank Federated LoRA",
+        "link": "http://arxiv.org/abs/2611.37101v2",
+        "abstract": "Federated low-rank adaptation enables practical fine-tuning of large models without sharing private data or communicating full model updates. In real deployments, clients may be assigned different LoRA ranks, but existing heterogeneous-rank methods largely treat this variation as a tensor-shape problem. Their rank-specific projections or reconstructions can quietly break a premise of federated averaging: clients should begin each round from the same effective function. Different ranks may instead induce different starting functions and incomparable adaptation coordinates, entangling rank artifacts and leading to uncontrolled parameter updates. We therefore propose FedRCA, a rank-conjugate adaptation protocol that restores a common function-space origin while preserving each client's assigned rank. A fixed spectral atom bank provides deterministic nested coordinates for heterogeneous clients. {For each client, we initialize the rank-specific LoRA adapter from its spectral anchor and subtract the same anchor from the frozen base, so their sum preserves the shared effective model before local training. After training, the server averages the clients' effective-weight displacements from this common origin and broadcasts a compressed low-rank update for merging.} The method requires no additional local training pass, leaves client ranks and uplink shapes unchanged, {and controls the downlink payload through low-rank compression}. Experiments across multiple models and datasets, data partitions, and heterogeneous-rank profiles demonstrate that FedRCA yields consistent gains over strong federated LoRA baselines.",
+        "authors": [
+            "Yiming Chen",
+            "Zheng Jiang",
+            "Lifeng Sun"
+        ],
+        "categories": [
+            "cs.LG",
+            "cs.DC"
+        ],
+        "id": "http://arxiv.org/abs/2611.37101v2",
+        "submit_date": "2026-12-01",
+        "relevant": false,
+        "indexed_date": "2026-12-03"
+    },
+    "http://arxiv.org/abs/2612.01626v1": {
+        "title": "Asymptotically Round- and Communication-Optimal Byzantine Broadcast under a Dishonest Majority from a New Extension Protocol",
+        "link": "http://arxiv.org/abs/2612.01626v1",
+        "abstract": "Byzantine Broadcast (BB) enables $n$ mutually distrustful processes to agree on the same $L$-bit input of a designated source, despite up to $t>0$ Byzantine failures. It is one of the most fundamental primitives in secure distributed computing. Its parallel composition can solve any one-shot distributed task without additional overhead, while its multi-shot variants underpin atomic broadcast and state-machine replication. With privacy requirements, BB also serves as a core building block for secure multi-party computation (MPC). BB inherently requires $Ω(nL)$ bits of communication, as each process must receive the source's input. Yet, all existing protocols matching this lower bound (for sufficiently large $L$) incur a linear $Ω(t)$ round complexity.\n  We present an extension protocol for Byzantine broadcast under a dishonest majority, transforming short-input broadcast into long-input broadcast while preserving both asymptotic round and asymptotic communication complexity. For broadcasting an $L$-bit message, our construction tolerates $t<(1-ε)n$ Byzantine processes, for any constant $ε>0$, incurs only $O(nL+n^2κ)$ additional communication, and increases the round complexity of the underlying protocols by at most a constant factor, where $κ$ is the security parameter. Applied to state-of-the-art Las Vegas and Monte Carlo protocols, our extension yields the first BB algorithms that simultaneously achieve asymptotically optimal communication complexity (for sufficiently large $L$) and round complexity: constant expected rounds in the Las Vegas setting and $Θ(κ)$ worst-case rounds in the Monte Carlo setting.",
+        "authors": [
+            "Pierre Civit",
+            "Grigorii Emdin",
+            "Rachid Guerraoui"
+        ],
+        "categories": [
+            "cs.DC"
+        ],
+        "id": "http://arxiv.org/abs/2612.01626v1",
+        "submit_date": "2026-12-01",
+        "relevant": false,
+        "indexed_date": "2026-12-03"
+    },
+    "http://arxiv.org/abs/2612.01561v1": {
+        "title": "An Autonomous Power-of-Two-Choices Layer-4 Load Balancer for Programmable Switching ASICs",
+        "link": "http://arxiv.org/abs/2612.01561v1",
+        "abstract": "Switch-based Layer-4 load balancers achieve line rate by hashing the five-tuple to a backend, but a hash cannot observe how long a flow lives or how many sessions a server already carries. Under the heavy-tailed flow sizes of datacenters this produces persistent imbalance. Least-connection-first selection removes it, but a fixed-function match-action pipeline cannot scan n counters in one pass, so published P4 designs such as LCF and DPPLCF delegate the choice to a controller and inherit its throughput ceiling. This paper presents Po2C, a family of power-of-two-choices Layer-4 load balancers performing least-connection-style selection inside an Intel Tofino-1 pipeline: hardware random number generators draw backend indices, the pipeline reads their live session counters from parallel register arrays, and commits the connection to the lighter one in constant time; no packet on the forwarding path reaches the control plane. Po2C applies the textbook two-choice rule; two variants are measured against it. Across a prolonged hardware stress test driving web-search traffic from 100 to 10,000 connections per second, all three hold handshake success above 99.98 percent and per-connection consistency at 100.000 percent, and reach a peak-to-mean server load ratio of 1.010 against 1.145 for stateful hashing on the same switch. Relative to Po2C, the two variants move in opposite directions: Po2C-H (adding a memoized best to two samples) gains 0.0276 in Jain's Fairness Index (JFI) at 5.7 standard deviations above Po2C, whereas H-Best (replacing the second sample with the memoized best) loses 0.0301 in JFI at 6.2 standard deviations below Po2C. Sampling breadth, not retained state, does most of the fairness work; H-Best trades part of that margin for twice the connection-table depth, a choice worth making when capacity rather than fairness is the binding constraint.",
+        "authors": [
+            "Ting-Ching Hung",
+            "Chien Chen",
+            "Jyh-Cheng Chen"
+        ],
+        "categories": [
+            "cs.NI",
+            "cs.DC"
+        ],
+        "id": "http://arxiv.org/abs/2612.01561v1",
+        "submit_date": "2026-12-01",
+        "relevant": false,
+        "indexed_date": "2026-12-03"
+    },
+    "http://arxiv.org/abs/2612.01528v1": {
+        "title": "Effective Parallel Discrete Event Simulation on NUMA Machines through Ubiquitous Simulation-Object State",
+        "link": "http://arxiv.org/abs/2612.01528v1",
+        "abstract": "One of the characteristics of modern multiprocessor machines is Non-Uniform-Memory-Access (NUMA). It has been integrated in the chipset in order to enable scalability of memory accesses by different CPUs to different RAM zones, in particular the NUMA-local ones. At the same time, NUMA-remote zones of memory are accessed with higher latency and imposing higher traffic on the interconnection network across memory components. We face this problem in the context of Parallel Discrete Event Simulation (PDES) by proposing a ubiquity-based solution where the state of any simulation object is present at any time instant in all (or multiple) NUMA-nodes. It can therefore be accessed by the CPU running a worker thread of the PDES engine exploiting NUMA locality. Our solution provides the support for managing the object-state replicas transparently via instrumentation and operating system services. Also, it allows the exploitation of the natural read-intensiveness of real-world workloads for making the cost to update the state replicas negligible. Our solution addresses the core problem related to the impossibility of optimizing (either statically or dynamically) the placement of simulation objects (their states) on the different NUMA-nodes. This is typical in scenarios of non-isotropic variable workloads along the simulation time axis. We integrated our NUMA-ubiquity proposal in the open source PARSIR (PARallel SImulation Runner) platform, which has been recently developed for effectively running PDES on top of shared-memory multiprocessor machines and Posix/Linux operating systems.",
+        "authors": [
+            "Francesco Quaglia"
+        ],
+        "categories": [
+            "cs.DC"
+        ],
+        "id": "http://arxiv.org/abs/2612.01528v1",
+        "submit_date": "2026-12-01",
+        "relevant": false,
+        "indexed_date": "2026-12-03"
+    },
+    "http://arxiv.org/abs/2612.01273v1": {
+        "title": "Distributed MoE Pretraining with DiLoCo: Routing Stability Under Infrequent Synchronization",
+        "link": "http://arxiv.org/abs/2612.01273v1",
+        "abstract": "Training a large model across many machines is often limited by how much those machines can talk to each other. Low-communication methods such as DiLoCo let each worker train on its own for many steps and only then average what the workers have learned. Mixture-of-Experts (MoE) models look like a risky fit for this: each token visits only a few experts, so workers might drift apart in which experts they use, and averaging might upset load balance and expert roles. We pretrain a small MoE language model (78M parameters, 17M active per token) on FineWeb-Edu with DiLoCo-style data parallelism across 2 or 4 workers, sync intervals of 16 to 256 steps, two load-balancing methods, and several sync splits across the router, MoE layers, and shared layers, compared against a dense model of the same active size (35 runs in all). Four findings stand out. (1) The extra cost an MoE pays under DiLoCo beyond a dense model is small (0.02-0.03 in validation loss), does not grow with the sync interval, and holds across seeds, balancing methods, and outer learning rates. (2) Routers stay aligned: late in training, workers choose the same experts 94-97% of the time, and averaging keeps load balance and expert specialization intact. (3) The real danger is letting the MoE layers sync less often than the shared layers. Though experts hold about 72% of parameters, this raises validation loss by up to 0.95 over syncing everything together, and does worse than syncing everything less often while sending more data. (4) Fixes aimed at the router (syncing it more often, weighting experts by token counts, or changing how the balancing bias is merged) make no measurable difference. The practical rule is simple: keep the MoE layers in lockstep with the shared layers, and save bandwidth by syncing everything less often.",
+        "authors": [
+            "Esther Xin"
+        ],
+        "categories": [
+            "cs.LG",
+            "cs.CL",
+            "cs.DC"
+        ],
+        "id": "http://arxiv.org/abs/2612.01273v1",
+        "submit_date": "2026-12-01",
+        "relevant": true,
+        "tags": [
+            "training",
+            "MoE"
+        ],
+        "tldr": "Investigates MoE model training with infrequent synchronization (DiLoCo). Syncing MoE and shared layers together yields minimal added validation loss over dense models (0.02-0.03) and maintains high router agreement (94-97%).",
+        "indexed_date": "2026-12-03"
+    },
+    "http://arxiv.org/abs/2612.01233v1": {
+        "title": "AttnEx: Sparse-Attention Indexing with Per-Layer Head Allocation and Streaming Top-k",
+        "link": "http://arxiv.org/abs/2612.01233v1",
+        "abstract": "Trainable sparse attention reduces long-context inference cost by using a multi-head indexer to select a fixed number of keys k per query in each layer. The indexer still scores every preceding key with a uniform head count, making long prefill compute-intensive, and its score matrix competes with the key-value (KV) cache for GPU memory. Existing methods reduce scoring through cross-layer reuse or coarse block filtering, but either can miss relevant keys. Attention Express (AttnEx) sizes each layer's indexer by its attention coverage, the share of attention probability mass captured by the selected keys. AttnEx also fuses key scoring with exact top-k selection and writes only surviving candidates. With about 15 heads per layer instead of 64 in DeepSeek-V3.2 and 32 in GLM-5.1, AttnEx keeps quality comparable to the original indexers on eight 128K-token benchmarks. In vLLM on eight H200 GPUs, AttnEx speeds up time to first token (TTFT) by up to 1.52x within the native context windows and 1.76x at 1M tokens under the default 512 MB score-matrix budget.",
+        "authors": [
+            "Dongfang Zhao"
+        ],
+        "categories": [
+            "cs.DC",
+            "cs.CL",
+            "cs.LG"
+        ],
+        "id": "http://arxiv.org/abs/2612.01233v1",
+        "submit_date": "2026-12-01",
+        "relevant": true,
+        "tags": [
+            "serving",
+            "sparse"
+        ],
+        "tldr": "Addresses compute-intensive long-context inference in sparse attention by developing AttnEx with per-layer head allocation and fused scoring-top-k. Reduces head count to ~15 per layer and improves time to first token by up to 1.76x at 1M tokens on H200 GPUs in vLLM.",
+        "indexed_date": "2026-12-03"
+    },
+    "http://arxiv.org/abs/2612.01222v1": {
+        "title": "Preserving Optimizer Updates When Experts Move in MoE Training",
+        "link": "http://arxiv.org/abs/2612.01222v1",
+        "abstract": "Moving an expert between GPUs in mixture-of-experts training can change an optimizer update even with identical gradients. In one Qwen3 update, regrouping the squared gradients for clipping shifted the FP32 norm by one unit in the last place and changed the stored BF16 weights. We preserve token order and the timing of gradient writes relative to scaling. The new owners compute FP32 partial sums and the original ranks accumulate them in native order. With AdamW on the new owners, all four pretrained models matched native Megatron bit for bit at every full-gradient probe and optimizer checkpoint through migration and return. On 16 A100s, a prefitted Qwen3-30B-A3B-Base layout cut complete-update time by 3.84% versus native NCCL at the original placement. At that same layout, partial sums shortened updates by 1.30% relative to returning full gradients in reusable buffers.",
+        "authors": [
+            "Yanming Lai",
+            "Yi Qin",
+            "Yongxin Hu",
+            "Zeyue Wang",
+            "Kejin Lu",
+            "Fei Yang"
+        ],
+        "categories": [
+            "cs.DC"
+        ],
+        "id": "http://arxiv.org/abs/2612.01222v1",
+        "submit_date": "2026-12-01",
+        "relevant": true,
+        "tags": [
+            "training",
+            "MoE"
+        ],
+        "tldr": "Addresses preservation of optimizer updates during expert movement in MoE training by having new GPUs compute FP32 partial sums and original ranks accumulate in native order. Cuts update time by 3.84% on 16 A100s for Qwen3-30B-A3B-Base.",
+        "indexed_date": "2026-12-03"
+    },
+    "http://arxiv.org/abs/2612.01191v1": {
+        "title": "ForkTide: Lineage-Aware Placement for Branching Code-Agent Sandboxes",
+        "link": "http://arxiv.org/abs/2612.01191v1",
+        "abstract": "Parallel code-agent exploration spawns sibling sandboxes that share workspace ancestry and frequently issue expensive build, test, or patch operations together. Co-locating siblings preserves parent state and avoids remote copies, yet funnels concurrent compilation, linking, and restores onto a single host's execution slots and storage queue; distributing siblings relieves that contention at the risk of redundant parent transfers. ForkTide resolves this tension by pairing an application-boundary incremental restore runtime with a contention-aware multi-stage placement planner. A persistent per-host fork broker reconstructs immutable ancestor mappings so evicted and restored branches retain physical page sharing across sibling lifetimes. Building on that sharing model, the planner prices lineage residency, empirically calibrated tool-width interference, and one-time remote parent transfers across consecutive stages, while an optional receiving-side reservation protects reactive cross-host moves when local demand races a transfer. In native Linux calibration across 4,320 restores, eight restored siblings map 128 MiB of tracked state over just 44 MiB of distinct physical pages, achieving 15.03-27.73 ms cold batch readiness. Across 40 GoogleTest, Python, and Git tasks on two cloud VMs with a 72 MiB per-host snapshot budget, ForkTide advances the latency-transfer Pareto frontier under both recorded timing and live GPU inference (3,409 verified SSE tool releases). Relative to fixed spreading, ForkTide reduces device writes plus VPC snapshot bytes by 9.6% (recorded) and 10.3% (live GPU, 95% CI [-310,-232] MiB), with lower P95 point estimates (5.27 s vs. 6.16 s recorded; 6.73 s vs. 7.50 s live, CI [-0.766,+0.034] s). Relative to ancestor-aware LRU and a shared-affinity placement ablation, ForkTide reduces P95 latency by 36.5-45.5% for 7.6-9.5% additional bytes.",
+        "authors": [
+            "Qibin Gu"
+        ],
+        "categories": [
+            "cs.DC",
+            "cs.OS"
+        ],
+        "id": "http://arxiv.org/abs/2612.01191v1",
+        "submit_date": "2026-12-01",
+        "relevant": false,
+        "indexed_date": "2026-12-03"
+    },
+    "http://arxiv.org/abs/2612.00970v1": {
+        "title": "When GPU Price Measures Disagree: A Multi-Source Analysis of Benchmark Sensitivity",
+        "link": "http://arxiv.org/abs/2612.00970v1",
+        "abstract": "Identical GPU rental quotes can support opposite conclusions about whether compute is getting cheaper or dearer. We quantify how much of an observed GPU price trend is a property of the quotes and how much is a property of the measurement rule, using five heterogeneous sources: a grouped marketplace panel of 756,152 observations, a cloud price aggregation series, a research-curated provider panel, a published composite index and a provider-region quote panel. On one H100 sample whose five strata are all present in both endpoint months, six standard statistics move the measured change from a cross-sectional median of -16.5% to a fixed basket of +30.3% between August and October 2026; the median falls only because rank crossings move it to a different stratum. In a separate provider-region panel, nine completed weeks from September to November 2026 give a median listed price of -11.0% alongside a matched index of +7.4% while the panel grows from 20 to 37 quotes; changing cross-sectional levels and matched-quote movements therefore diverge through a second mechanism, one distinct from the rank reversal. We separate results that hold across rules, sources and windows from results that hold only locally.",
+        "authors": [
+            "Jooya Wong",
+            "Genliang Liu",
+            "Huaizhi Cao"
+        ],
+        "categories": [
+            "cs.DC"
+        ],
+        "id": "http://arxiv.org/abs/2612.00970v1",
+        "submit_date": "2026-12-01",
+        "relevant": false,
+        "indexed_date": "2026-12-03"
+    },
+    "http://arxiv.org/abs/2612.00960v1": {
+        "title": "HPC Navigator: A Researcher's App for Using Shared GPU Clusters with AI Agents",
+        "link": "http://arxiv.org/abs/2612.00960v1",
+        "abstract": "Researchers without cluster expertise increasingly use AI agents to work on shared GPU clusters. An instruction file can teach an agent the cluster's rules, but cannot enforce them or show the researcher what the agent did. HPC Navigator is a researcher-facing application between agent and scheduler. It contains no AI: the agent interprets requests, while HPC Navigator provides tested commands, enforced rules, a record of every action, and cluster facts in plain words for both agent and researcher. Its four goals are accessibility, transparency, efficiency and safety by default. Large requests require the researcher's fingerprint or password in a system dialog the model cannot answer. Guards inside jobs stop crash loops, limit runaway jobs and preserve work, while a dashboard beside the agent shows what it did and why. Cluster knowledge is stored as sourced data in two forms: entries read by code and how-to pages read by the agent before it acts. With the researcher's approval, an agent can add or correct a page or adapt HPC Navigator to a changed cluster without modifying its protected core. We demonstrate HPC Navigator on a production Run:ai cluster with NVIDIA H200 GPUs and estimate the GPU-hours at stake per incident. Its adapter and layered knowledge system provide a path to other schedulers, sites and research fields as they are added and tested.",
+        "authors": [
+            "Sebastian Haan"
+        ],
+        "categories": [
+            "cs.DC"
+        ],
+        "id": "http://arxiv.org/abs/2612.00960v1",
+        "submit_date": "2026-12-01",
+        "relevant": false,
+        "indexed_date": "2026-12-03"
+    },
+    "http://arxiv.org/abs/2612.00764v1": {
+        "title": "ASHE: Asynchronous Stage-owned Heterogeneous Elastic-averaging for Pipeline-Parallel Training",
+        "link": "http://arxiv.org/abs/2612.00764v1",
+        "abstract": "The clusters that train large models are rarely uniform: assembled incrementally, they mix GPU generations, per-node GPU counts, and interconnects, a heterogeneity that is structural, not transient. Asynchronous elastic-averaging systems tolerate such heterogeneity for data-parallel training, but they assume every worker holds a complete model replica, an assumption that pipeline parallelism (the standard recourse once a model exceeds a single accelerator) breaks. Mainstream pipeline frameworks instead fix the parallel topology job-wide and synchronize at a per-step global barrier, so a heterogeneous mix either cannot be expressed as a single job or stalls its faster groups behind the slowest one. We present ASHE, which lowers the unit of elastic averaging from the whole replica to the pipeline-stage components a rank owns. ASHE derives these components from the declared placements and keeps them in a shared parameter store that every rank reaches over RDMA. Each rank elastic-averages the stage slices it owns on a background thread, with no barrier between groups, so pipeline groups of different widths and packings train one model asynchronously. In our evaluation, ASHE trains on the whole of a heterogeneous cluster where the mainstream framework's best configuration uses 24 of the 32 GPUs, sustains 1.5 to 1.9 times the throughput of the best-performing distributed training framework baseline for each model at a matched batch, scales monotonically as groups are added, and, under an equal time budget, reaches lower training loss than the evaluated distributed optimization baselines that fit each model size.",
+        "authors": [
+            "Hamin Jung",
+            "Sookwang Lee",
+            "Shinyoung Ahn",
+            "Seoyoung Jeong",
+            "Hyeonseong Choi",
+            "Jaehyun Lee",
+            "Kangho Kim"
+        ],
+        "categories": [
+            "cs.DC"
+        ],
+        "id": "http://arxiv.org/abs/2612.00764v1",
+        "submit_date": "2026-12-01",
+        "relevant": true,
+        "tags": [
+            "training"
+        ],
+        "tldr": "Addresses inefficient pipeline-parallel training on heterogeneous clusters. Proposes ASHE, an elastic-averaging system that operates asynchronously at pipeline-stage granularity via a shared parameter store. Achieves 1.5-1.9x higher throughput and better training loss than baselines using the entire heterogeneous cluster.",
+        "indexed_date": "2026-12-03"
+    },
+    "http://arxiv.org/abs/2612.00741v1": {
+        "title": "A Language for Composing Multi-Agent Protocols",
+        "link": "http://arxiv.org/abs/2612.00741v1",
+        "abstract": "CBCL (from \"The Common Business Communication Language\" (McCarthy 1982)) is a language for agents to define, teach, and create distributed stateful objects at runtime within open, adversarial networks, without the requirement of a central authority or agreement upon the global order of messages. We formalise accountability as the capacity to fully recognise messages that violate an agreed protocol and to correctly attribute blame. Given the eventual delivery of signed messages to a common verifier and a shared, content-addressed protocol definition that stays within the bounds of decidability, CBCL detects equivocation with strong eventual consistency. These guarantees concern the public protocol behaviour, not whether the claims made in compliant interactions are a truthful reflection of the world or if the effects of those interactions may cause benefit or harm. However, when protocol definitions admit unrestricted Type-0 grammars, no general terminating procedure can decide whether an arbitrary message belongs to the specified protocol language and what behaviour it will induce for all possible inputs. Protocol decidability is therefore a necessary condition for building systems that act in accordance with some specified intent, rather than systems which later reveal the presence of \"Weird Machines\" (Bratus 2009).",
+        "authors": [
+            "Hugo O'Connor"
+        ],
+        "categories": [
+            "cs.CR",
+            "cs.DC",
+            "cs.MA"
+        ],
+        "id": "http://arxiv.org/abs/2612.00741v1",
+        "submit_date": "2026-12-01",
+        "relevant": false,
+        "indexed_date": "2026-12-03"
+    },
+    "http://arxiv.org/abs/2612.00723v1": {
+        "title": "Multi-Tier Autonomic Resource Orchestration Framework for Dynamic Service Elasticity across Federated Cloud Environments",
+        "link": "http://arxiv.org/abs/2612.00723v1",
+        "abstract": "The Cloud-SAP framework employs a layered autonomic computing strategy to retain Quality of Service (QoS) of tenant applications in heterogeneous and distributed cloud environments. Cloud computing uses a layered architecture composed of five levels: first, execution environment controllers (EAC); second, containerised workload orchestrators (CWO); third, application stack managers (AS); fourth, cloud instance provisioners (CP); and fifth, \"federated cloud\" (FC) manager for negotiating between providers. Adaptive scaling through horizontal and vertical provisioning is facilitated by feedback control loops at all levels. A proof-of-concept implementation on OpenNebula and extensive experiments and simulations validate the approach. The results indicate that the solution reduces the cost of deployment by 20% as compared to single-layer scaling solutions, while enabling consistent application performance through coordinated decisions made across abstraction layers. The architecture is ideal for hybrid and federated clouds with efficient collaboration of multiple providers for dynamic workloads. This approach offers an agnostic federation model for providers and a reference architecture that can be reused for enterprise cloud systems with complex multi-layered resource management.",
+        "authors": [
+            "Nitin Sikri"
+        ],
+        "categories": [
+            "cs.DC"
+        ],
+        "id": "http://arxiv.org/abs/2612.00723v1",
+        "submit_date": "2026-12-01",
+        "relevant": false,
+        "indexed_date": "2026-12-03"
+    },
+    "http://arxiv.org/abs/2612.00700v1": {
+        "title": "QPUTwin: Calibration-Faithful, Service-Oriented Digital Twins of Trapped-Ion and Superconducting Quantum Processors",
+        "link": "http://arxiv.org/abs/2612.00700v1",
+        "abstract": "Quantum processors are offered as shared cloud services, so compilation, scheduling, queueing and device topology affect the results and the response time that users obtain. Resource-management frameworks such as iQuantum and QFaaS describe a processor only by abstract attributes, and high-performance simulators do not model a device, a queue or a service. In this paper, we propose QPUTwin, which provides calibration-faithful digital twins of seven commercial quantum processing units (QPUs) through a fault-tolerant and horizontally scalable service for the Open Quantum Assembly Language (OpenQASM). Four twins (Quantinuum Helios, IonQ Forte, Rigetti Ankaa-3 and IQM Emerald) use published device medians, and three (IBM Heron~r3, IBM Nighthawk and Google Willow) use the per-qubit and per-coupler calibration snapshots that IBM and Google published in their software development kits (SDKs). Each twin compiles a circuit exactly to the native gates of the vendor, routes it on the device topology, applies a noise model that reproduces each published gate fidelity and records whether each parameter is published or assumed, and schedules the gates in time. We compared QPUTwin with Qiskit Aer, qsim, Qulacs, Cirq and the Amazon Braket simulators. The ideal output distributions agree to $1.2\\times10^{-14}$, and QPUTwin is the fastest noisy density-matrix engine from about ten qubits (3.2-15$\\times$ faster than Qiskit Aer on one thread). A QPUTwin job is faster than the emulation workflows of IBM and Google in 107 of 108 cases (geometric mean 4.8-10.2$\\times$), and the IBM and Google twins agree with the noise models of the vendors to a median fidelity difference of at most 0.0014. The service handles 917 jobs/s with three orchestrators and completed all 96,082 jobs of a ten-minute test in which every virtual CPU (vCPU) of the host was busy.",
+        "authors": [
+            "Koustav Kumar Mondal",
+            "Rajkumar Buyya"
+        ],
+        "categories": [
+            "cs.ET",
+            "cs.DC",
+            "cs.PF",
+            "cs.SE",
+            "quant-ph"
+        ],
+        "id": "http://arxiv.org/abs/2612.00700v1",
+        "submit_date": "2026-12-01",
+        "relevant": false,
+        "indexed_date": "2026-12-03"
+    },
+    "http://arxiv.org/abs/2612.00686v1": {
+        "title": "LASSI-Verify: Adaptive Empirical Verification of LLM-Generated Parallel Scientific Code Transformations",
+        "link": "http://arxiv.org/abs/2612.00686v1",
+        "abstract": "Large language models transform parallel scientific code faster than humans can review. Existing pipelines accept transformations that compile, run, and satisfy an LLM judge, none of which provides evidence for behavior preservation, while whole-program formal proof remains impractical for kernels lacking formal specifications. We present LASSI-Verify, a work-in-progress adaptive empirical verification framework treating the source's observable behavior as its specification and grounding acceptance in three tiers: invariant assertions, observational equivalence, and metamorphic relations. A seeded witness chain, added after observing LLMs delete timed work to fabricate speedups, supplies iteration-integrity evidence toward operational equivalence, and every failure doubles as a repair signal. Because a verifier must itself be verified, we grade benchmark checks before trusting them as oracles. In preliminary results, the framework rejected all 13 oracle-detected defects across 350 self-corrected variants of 16 HeCBench CUDA kernels, while an LLM judge, reasoning over code text and output rather than executed state, accepted three.",
+        "authors": [
+            "Matthew T. Dearing",
+            "Xingfu Wu",
+            "Zhiling Lan",
+            "Valerie Taylor"
+        ],
+        "categories": [
+            "cs.AI",
+            "cs.DC",
+            "cs.PL",
+            "cs.SE"
+        ],
+        "id": "http://arxiv.org/abs/2612.00686v1",
+        "submit_date": "2026-12-01",
+        "relevant": false,
+        "indexed_date": "2026-12-03"
+    },
+    "http://arxiv.org/abs/2612.00673v1": {
+        "title": "RONDO: Segment-Level Continuous Batching for Multi-Tenant Flow-VLA Serving",
+        "link": "http://arxiv.org/abs/2612.00673v1",
+        "abstract": "Flow-based vision-language-action (VLA) models generate actions via iterative denoising. In multi-tenant serving, diverse robot tasks naturally require varying numbers of denoising steps. However, executing complete trajectories as indivisible units restricts batching efficiency across differing step counts, while per-step continuous batching incurs prohibitive kernel launch and scheduling overheads. We propose RONDO, a serving framework that partitions denoising trajectories into schedulable segments. Adapting resumable execution to Flow-VLAs, RONDO maintains persistent, zero-copy accelerator-resident states without host round-trips. By terminating segments at earliest request completion boundaries, RONDO balances high batch compute amortization against prompt action delivery to satisfy physical robot control cadences. Combined with dynamic remaining-work bucketing, RONDO eliminates segment fragmentation. Evaluated with $π_{0.5}$ on 8 Ascend 910C NPUs, RONDO reduces serving latency by up to 73.5% relative to Native. In real-time closed-loop fleet simulation with up to 48 concurrent robots, RONDO achieves up to 79.1% goal success rate and delivers up to 9.4x higher task completion over round-based baselines (over 15x over monolithic backends), sustaining robust action delivery at scale where baseline systems suffer catastrophic buffer starvation.",
+        "authors": [
+            "Jiahua Huang",
+            "Weiwei Lin",
+            "Wentai Wu",
+            "Fang Shi",
+            "Yongheng Liu",
+            "Yang Wang"
+        ],
+        "categories": [
+            "cs.DC",
+            "cs.RO"
+        ],
+        "id": "http://arxiv.org/abs/2612.00673v1",
+        "submit_date": "2026-12-01",
+        "relevant": true,
+        "tags": [
+            "serving",
+            "diffusion",
+            "scaling"
+        ],
+        "tldr": "Proposes RONDO, a segment-level continuous batching framework for multi-tenant Flow-VLA serving. Uses resumable execution and dynamic bucketing to balance batching efficiency and low latency. Reduces serving latency by up to 73.5% and achieves 9.4x higher task completion over baselines on 8 Ascend NPUs.",
+        "indexed_date": "2026-12-03"
+    },
+    "http://arxiv.org/abs/2612.00641v1": {
+        "title": "When Should a Delegated Wallet Send Its Second Payment? Measuring EIP-7702 In-Flight Limits Across Ethereum Clients",
+        "link": "http://arxiv.org/abs/2612.00641v1",
+        "abstract": "EIP-7702 lets an externally owned account (EOA) delegate its code to a smart contract and recommends at most one pending transaction per delegated account, leaving a wallet's second-payment delay and response unclear. To fill this gap, we combine source analysis, 488 controlled runs across all five major Ethereum execution clients, and passive mainnet data. On Geth's default path, the pool rejects a delegated sender's second payment yet the remote procedure call (RPC) returns its hash; waiting for the local tracker's one-minute recheck yields median delays of 8.5 s to 53 s by phase (~1 s for ordinary senders), persisting across HTTP, peer-to-peer relay and load-balanced RPC nodes. Holding the second payment until the first receipt saves delegated wallets 16.1 s on average at 12 s blocks while costing ordinary wallets 11.7 s; both effects vanish once intents are one block apart. Among current releases, only Geth's default path defers silently: Reth, Nethermind, Erigon, Besu 26.11.2 and Geth without local tracking return explicit errors (succeeding in ~3 s on post-receipt retry), whereas Besu 25.10.0 accepted all 96/96 (88 same-block pairs). Mainnet has delegated same-block pairs, yet public mempool feeds jointly saw none. Wallets should gate by account state (including pending authorizations) and ingress; passive traces cannot estimate prevalence.",
+        "authors": [
+            "Suhua Wang",
+            "Ruixin Yu",
+            "Zifan Wang",
+            "Xiaoxin Sun"
+        ],
+        "categories": [
+            "cs.DC",
+            "cs.CR"
+        ],
+        "id": "http://arxiv.org/abs/2612.00641v1",
+        "submit_date": "2026-12-01",
+        "relevant": false,
+        "indexed_date": "2026-12-03"
+    },
+    "http://arxiv.org/abs/2612.00629v1": {
+        "title": "Copula: Sound Sharing of Stochastic Nodes Across Runs of Agentic Systems",
+        "link": "http://arxiv.org/abs/2612.00629v1",
+        "abstract": "Agentic systems chain model and non-model calls, and are rerun after edits, as replicates and comparisons, concurrently and after crashes. We model a run as a DAG whose nodes are these calls. Because runs repeat, nodes meet the same inputs again, and caching could save their tokens, compute and time. But many nodes are random, and storing one output per input turns repeated calls into copies, while voting and replicates need them independent. Recent LLM caches therefore number repeated calls: the k-th identical call within a run reads the k-th stored sample, drawn only if missing. Repeated calls stay independent, but a replicate meant to be averaged rereads earlier runs' samples instead of drawing fresh ones. They also number only model calls, so a random non-model call upstream changes every downstream request, and costly ones, such as code execution, web APIs and simulators, rerun. Key observation: sharing a node's sample never changes the distribution any one run sees, only the correlation between runs. Whether runs share is thus an experimental-design choice set by how outputs are used: sharing is a pure saving for a run whose output is not combined with other runs', usually lowers the variance of the difference between compared runs, such as an edit and its base, and raises the variance of the mean of replicates. Based on this principle, Copula supports making full use of the cache to reduce computations and allowing the variance of nodes to adapt to the purpose of their running results. Replicated A/B tests reach the precision of independent runs at 0.51-0.59 of the CPU and tokens; prompt optimizers keep held-out quality equivalent at 0.42-0.69 of the task model's GPU cost. Synthetic-data pipeline edits cost 0.39-0.49 of a full rerun's tokens and return 2.8 times sooner; a code-repair agent's edits cost 0.34 of the tokens and 0.39 of the sandbox CPU; no quality loss is significant.",
+        "authors": [
+            "Bowen Sun",
+            "Haizhong Zheng",
+            "Beidi Chen",
+            "Chaowei Xiao"
+        ],
+        "categories": [
+            "cs.DC",
+            "cs.AI"
+        ],
+        "id": "http://arxiv.org/abs/2612.00629v1",
+        "submit_date": "2026-12-01",
+        "relevant": true,
+        "tags": [
+            "agentic",
+            "offline"
+        ],
+        "tldr": "Proposes Copula for efficient stochastic node caching in reruns of agentic systems, enabling computation sharing based on run output usage. Achieves reduced resource consumption: synthetic-data pipeline edits cost 0.39-0.49 tokens and return 2.8x faster without quality loss.",
+        "indexed_date": "2026-12-03"
+    },
+    "http://arxiv.org/abs/2612.00416v1": {
+        "title": "Half a Bit per Parameter: How Much Optimizer State Does Training Need to Survive a Failed GPU?",
+        "link": "http://arxiv.org/abs/2612.00416v1",
+        "abstract": "Large-scale training now fails every few hours, and most failures take out a single GPU or host. In the configuration common at scale, the weights are replicated, but the optimizer state exists only once, split across GPUs with no second copy, so each failure destroys a shard of it. Existing recovery rolls back to a checkpoint, keeps a full extra copy of the state, or gives up training progress. In this paper, we ask how much of the optimizer state training actually needs to survive a failure. We measure the lag, the number of steps training falls behind a run without the failure. Against the redundant bits kept per parameter, the lag shows a sharp knee between 0.05 and 0.5 bits. We trace the knee to the direction and the scale that the lost state supplies to each update. Keeping one sum of the second moment per row and per column, plus a 4-bit momentum for the hottest 10% of rows, recovers nearly all of the damage. A per-row model built on this view predicted, before the runs, how much keeping the momentum of different rows helps, and the same view carries over to Muon and Adafactor. We present HalfBit, which keeps only these statistics on a GPU of another host, at 0.46 bits per parameter or 1/209 of a full copy, and rebuilds the lost shard after a failure. HalfBit keeps each failure to 2 to 3 steps of lag without rollback, against 100 steps of rollback on average for checkpointing every 200 steps. It adds an estimated 0.04% to 0.16% per-step overhead for an 8B model on H100 GPUs and no CPU memory.",
+        "authors": [
+            "Ziyang Lin",
+            "Zixuan Sun"
+        ],
+        "categories": [
+            "cs.DC"
+        ],
+        "id": "http://arxiv.org/abs/2612.00416v1",
+        "submit_date": "2026-11-30",
+        "relevant": true,
+        "tags": [
+            "training",
+            "storage",
+            "scaling"
+        ],
+        "tldr": "Investigates minimal optimizer state required for fault tolerance in large model training. Proposes HalfBit, storing key statistics like second moments and high-use row momenta at 0.46 bits/param on remote GPUs for rebuild. Reduces failure lag to 2-3 steps vs. 100-step rollbacks in checkpoints.",
+        "indexed_date": "2026-12-03"
+    },
+    "http://arxiv.org/abs/2612.00386v1": {
+        "title": "Dependency-Aware Task Decomposition and Parallel Multi-LLM Execution on Serverless Workflows",
+        "link": "http://arxiv.org/abs/2612.00386v1",
+        "abstract": "Complex LLM tasks are increasingly solved by splitting them into dependent subtasks, yet these subtasks are usually executed sequentially by a single strong model. This inflates latency, since independent subtasks wait on one another, and cost, since simple subtasks are over-provisioned with an expensive model. We present RouteFlow, a serverless framework that decomposes a task into a dependency graph, assigns each subtask to a strong, medium or lightweight LLM according to the type of computation it performs, and executes the graph as a serverless workflow in which independent subtasks run in parallel. We evaluate RouteFlow on 100 LongCoT chemistry problems of easy, medium and hard difficulty, using each problem's own decomposition, against two baselines that use GPT-5.2 for every subtask, one sequential and one parallel. Running independent subtasks in parallel reduces end-to-end latency by 22%. Also assigning simpler subtasks to the medium and lightweight models raises the speedup to 1.47x over sequential execution and reduces cost by 7-9% compared with the parallel baseline and by 2-4% compared with the sequential one, while solving about as many tasks (15-16 of 100 in every configuration).",
+        "authors": [
+            "Jackson Beem",
+            "Amine Barrak"
+        ],
+        "categories": [
+            "cs.DC",
+            "cs.AI"
+        ],
+        "id": "http://arxiv.org/abs/2612.00386v1",
+        "submit_date": "2026-11-30",
+        "relevant": true,
+        "tags": [
+            "serving"
+        ],
+        "tldr": "Proposes RouteFlow, a serverless framework that decomposes complex LLM tasks into subtasks, assigns models based on computation type, and executes independent subtasks in parallel. Achieves 1.47x speedup and 7-9% cost reduction over baselines while maintaining solving capabilities.",
+        "indexed_date": "2026-12-03"
+    },
+    "http://arxiv.org/abs/2612.00377v1": {
+        "title": "BlockGuard: Serverless Selective Homomorphic Encryption for Federated Learning",
+        "link": "http://arxiv.org/abs/2612.00377v1",
+        "abstract": "Federated learning (FL) clients share model updates that can leak their training data. Homomorphic encryption (HE) lets the server sum the updates while they stay encrypted. Serverless functions can run this aggregation in parallel and avoid paying for a server that idles most of each round. HE ciphertexts, however, are many times larger than the weights, so a fully encrypted model exceeds a function's memory. Selective HE, such as MaskCrypt, encrypts only the most sensitive weights, but these are scattered across the model, which MaskCrypt aggregates on one server. We present BlockGuard. It divides the model into blocks (groups of layers): blocks with many sensitive weights are encrypted whole, the other blocks encrypt only their sensitive weights, and every block is cut into shards small enough for one function. Functions then aggregate all shards in parallel. On AWS Lambda with 3 GB functions, encrypted ResNet-18 and ResNet-34 updates do not fit one function, while BlockGuard's shards stay below 1.4 GB. BlockGuard aggregates 1.9-2.1x faster than MaskCrypt in one function, costs 7x less than full HE, and matches plaintext accuracy. Although encrypting about 10% of the weights stops an attacker that guesses the encrypted weights, an attacker that uses only the unencrypted weights still reconstructs training images, a limit of partial encryption in general.",
+        "authors": [
+            "Amine Barrak"
+        ],
+        "categories": [
+            "cs.CR",
+            "cs.DC"
+        ],
+        "id": "http://arxiv.org/abs/2612.00377v1",
+        "submit_date": "2026-11-30",
+        "relevant": false,
+        "indexed_date": "2026-12-03"
+    },
+    "http://arxiv.org/abs/2612.00231v1": {
+        "title": "Modernizing a Legacy University Course Platform: A Policy-Driven Self-Hosted Architecture",
+        "link": "http://arxiv.org/abs/2612.00231v1",
+        "abstract": "University course-selection platforms combine bursty enrollment traffic, strict institutional requirements, and dependence on legacy academic systems. This experience report describes how the National Taiwan University course platform evolved from a student-developed interface into a production, self-hosted university information service built on Proxmox, Kubernetes, Kong, PostgreSQL, Elasticsearch with Redis, and a server-side rendered Next.js frontend. The principal contribution is a policy-driven integration boundary in front of a session-oriented legacy application, combining internal request identity, role-based authorization, infrastructure-level traffic admission, dependency-aware health monitoring, request correlation, and a short-lived transition token for institutional single sign-on. A supporting Grafana k6 evaluation with 2,000 virtual users recorded approximately 2,000 HTTP requests per second, a reported response-time metric below 100 ms, and an error rate below 1%, with autoscaling up to 20 replicas. Replacing Round-Robin with Least Connections routing reduced imbalance in per-pod database connection use.",
+        "authors": [
+            "Yi-Hsun Chou",
+            " Jui-Pin",
+            " Chu"
+        ],
+        "categories": [
+            "cs.SE",
+            "cs.DC",
+            "cs.NI"
+        ],
+        "id": "http://arxiv.org/abs/2612.00231v1",
+        "submit_date": "2026-11-30",
+        "relevant": false,
+        "indexed_date": "2026-12-03"
+    },
+    "http://arxiv.org/abs/2612.00193v1": {
+        "title": "CXL Is All You Need for Real-Time Quantum Error Correction",
+        "link": "http://arxiv.org/abs/2612.00193v1",
+        "abstract": "Quantum error correction turns a quantum computer into a distributed real-time system: every 1.0-3.2 $μ$s round, hundreds of controllers send syndromes to a set of decoders, and at a feed-forward point the outcome must reach its patch's controllers within the round. A late outcome stalls dependent gates for whole rounds and costs up to $1.5\\times$ as many qubits. Today's transports offer speed or reach: a raw serial link fits the round between two cards, while PCIe, RDMA, NVQLink, and FPGA RoCE need 2.7-8$\\times$ lower latency.\n  Compute Express Link (CXL) 3.1 offers both: its loads and stores complete in 170-400 ns, and its switches route them peer to peer among up to 4,096 devices with no host on the path. Every piece of the loop's state has one writer at a time and a scheduled read, so posted stores suffice if reads check versions. We present QCXL, the first QEC control plane on CXL, built from four mechanisms: versioned line records, a deadline latch for incast, a branch barrier for multicast, and an epoch switch for rebinding. In simulation, QCXL is the only transport that closes the loop within a 1.1 $μ$s round at scale: 0.91 $μ$s at p99.9, 2.1-9.0$\\times$ faster than PCIe, RDMA, and NVQLink, with no added runtime where they add up to 53%; it holds this reaction time from 13 to 410 controllers and rebinds decoders within a quarter round.",
+        "authors": [
+            "Emmanouil Giortamis",
+            "Nicolò Carpentieri",
+            "Anubhav Panda",
+            "Harshavardhan Unnibhavi",
+            "Pramod Bhatotia"
+        ],
+        "categories": [
+            "quant-ph",
+            "cs.AR",
+            "cs.DC"
+        ],
+        "id": "http://arxiv.org/abs/2612.00193v1",
+        "submit_date": "2026-11-30",
+        "relevant": false,
+        "indexed_date": "2026-12-03"
+    },
+    "http://arxiv.org/abs/2612.00096v1": {
+        "title": "UltraSim: Simulating Large-Scale AI Clusters at Packet Level on GPUs",
+        "link": "http://arxiv.org/abs/2612.00096v1",
+        "abstract": "Deploying LLM workloads efficiently on a large cluster requires exploring many configurations of parallelisation, placement, and communication, which is impractical on a production cluster. Packet-level simulation provides the fidelity this exploration needs, but CPU-based simulators need hours per training step across thousands of GPUs, so a design sweep takes weeks. GPU simulators trade off causality or the lossless transport of AI clusters for speed. We present UltraSim, a packet-level simulator for AI clusters that runs entirely on a GPU as a single persistent kernel. Our key observation is that the flows of an LLM workload and their order are known before the simulation, and only their timing depends on the network. This separation lets UltraSim process the packets of thousands of flows in parallel while preserving causality and lossless transport. On one physical GPU, UltraSim simulates a 2,048-GPU training step of DeepSeek V4-Pro in 3 hours, which SimAI does not finish in two days. It simulates LLM training and inference up to 109x and 138x faster than SimAI, and a synchronous reinforcement learning step on eight GPUs within 4.7% of the real deployment. On a single 4,096-GPU all-to-all it is 82x faster than ns-3, with round-trip and flow completion times within 0.1%. UltraSim reduces AI cluster configuration exploration from weeks to hours.",
+        "authors": [
+            "Man-Kit Sit",
+            "Matej Sandor",
+            "Yi-Chieh Wang",
+            "Guangming Sheng",
+            "Nick Lau",
+            "Luo Mai"
+        ],
+        "categories": [
+            "cs.DC"
+        ],
+        "id": "http://arxiv.org/abs/2612.00096v1",
+        "submit_date": "2026-11-30",
+        "relevant": true,
+        "tags": [
+            "training",
+            "networking",
+            "scaling"
+        ],
+        "tldr": "UltraSim accelerates simulation of large-scale AI clusters for exploring parallelism and communication configurations. By processing known packet flows in parallel on a single GPU, it preserves causality and lossless transport. It simulates a 2,048-GPU training step in 3 hours, 109x faster than existing simulators.",
+        "indexed_date": "2026-12-03"
+    },
+    "http://arxiv.org/abs/2611.38629v1": {
+        "title": "JS$^2$: Joint Scheduling and Speculative Decoding for Efficient Agentic LLM Inference",
+        "link": "http://arxiv.org/abs/2611.38629v1",
+        "abstract": "LLM-powered agents execute tasks through interdependent LLM calls interleaved with tool executions, making end-to-end Job Completion Time (JCT) a central serving objective. Our measurements reveal that the dominant LLM inference bottleneck shifts from decoding latency at low concurrency to queueing delay at high concurrency. Speculative Decoding (SD) accelerates decoding but may degrade performance under heavy load. Dynamic arrivals and intermittent tool executions cause batch-size fluctuations in online agent serving. Existing Adaptive Speculative Decoding (ASD) approaches rely on reactive feedback, incur overhead when speculation is disabled, and offer limited upper-layer control. Agent-level scheduling mitigates queueing delays but overlooks the load-dependent effectiveness of SD. Our key insight is that prioritizing tasks with fewer remaining LLM requests reduces queueing delays and shortens high-batch periods, creating additional SD opportunities. We present JS$^2$, a bottleneck-aware LLM serving system that jointly optimizes SD and agent-level scheduling. JS$^2$ enables externally controllable, iteration-level switching between native SD and non-SD paths using separate CUDA Graphs, minimizing disabled-SD overhead while preserving ASD compatibility. It estimates remaining steps using explicit plans, prompt-derived execution states, and hierarchical matching of historical trajectories. JS$^2$ coordinates remaining-step-aware scheduling with load-adaptive SD selection based on offline profiling and near-future load estimation. We implement JS$^2$ on vLLM and SGLang and evaluate it across three LLMs, four workloads, three workflows, two GPU platforms, and two real-world serving traces. JS$^2$ achieves up to a 2.10$\\times$ speedup in average JCT over the best baselines, while maintaining comparable tail latency and throughput. Our code is available at https://github.com/Wenz0101/JS2.",
+        "authors": [
+            "Zijian Wen",
+            "Liangkun Chen",
+            "Jiamin Cao",
+            "Ennan Zhai",
+            "Songjun Huang",
+            "Xu Chen",
+            "Xiaoxi Zhang"
+        ],
+        "categories": [
+            "cs.AI",
+            "cs.DC"
+        ],
+        "id": "http://arxiv.org/abs/2611.38629v1",
+        "submit_date": "2026-11-28",
+        "relevant": true,
+        "tags": [
+            "serving",
+            "agentic",
+            "scaling"
+        ],
+        "tldr": "Reduces job completion time for agentic LLMs under high concurrency by jointly optimizing scheduling and speculative decoding. Proposes JS$^2$ with iteration-level switching using CUDA graphs and load-adaptive scheduling based on remaining steps. Achieves up to 2.10× average JCT speedup.",
+        "indexed_date": "2026-12-03"
+    },
+    "http://arxiv.org/abs/2611.38375v1": {
+        "title": "Synthesizing Fast and Accurate Immediate-Response DRAM Latency Models with Agents",
+        "link": "http://arxiv.org/abs/2611.38375v1",
+        "abstract": "Cycle-level DRAM simulators are accurate but slow and hard to integrate into fast, parallel simulators, which instead use immediate-response models predicting each request's latency once at admission. Existing immediate-response models rely on simplified formulas that abstract away row-buffer locality, request reordering, and write draining, and manually designing accurate models across DRAM standards is laborious.\n  Our goal is an agentic methodology where large language model (LLM) agents autonomously synthesize fast, accurate, white-box (readable and explainable) immediate-response DRAM models. We build a harness around Ramulator 2 and ChampSim where an agent iteratively proposes a model, evaluates it against a cycle-level oracle on core-cycle count and per-request latency, diagnoses errors with request traces and synthetic traffic, and refines it.\n  We run ten-iteration synthesis with four LLMs. On 24 test workloads, Opus 5.5 (most accurate) achieves 0.15% mean core-cycle error and 0.063 normalized per-request error (56.5x and 7.4x lower than the best baseline per metric: Mess at 8.57% and queued FixedLat at 0.465) at 6.4x standalone DRAM speedup. GPT-6 Astra (fastest) achieves 1.54% core-cycle error and 0.201 per-request error (5.6x and 2.3x lower) at 31.6x speedup. The models are accurate on reads below saturation, while writes remain a major error source: models cannot predict when buffered writes issue, and three of four account for writes upon arrival. Unmodified, they retain accuracy in gem5 O3CPU (0.30-1.12% vs. 2.99-4.43% elapsed-time error) and, for three models, across nine DRAM/controller configurations, accelerating four-core zsim multiprogram simulation by 3.6-7.3x. On LPDDR6 and HBM4, new runs reach 0.04-0.58% error and unmodified DDR5 models maintain 0.65-1.07%, vs. at least 14.03% for baselines. We will open-source our harness and models.",
+        "authors": [
+            "Haocong Luo",
+            "Nisa Bostancı",
+            "Ataberk Olgun",
+            "Harsh Songara",
+            "Jikun Wang",
+            "Konstantinos Sgouras",
+            "Konstantinos Kanellopoulos",
+            "Andreas Kosmas Kakolyris",
+            "Onur Mutlu"
+        ],
+        "categories": [
+            "cs.AR",
+            "cs.AI",
+            "cs.DC",
+            "cs.LG",
+            "cs.PF"
+        ],
+        "id": "http://arxiv.org/abs/2611.38375v1",
+        "submit_date": "2026-11-27",
+        "relevant": false,
+        "indexed_date": "2026-12-03"
+    },
+    "http://arxiv.org/abs/2612.02371v1": {
+        "title": "Vsock-net: Safe and Fast Paravirtualized Network I/O for Confidential VMs",
+        "link": "http://arxiv.org/abs/2612.02371v1",
+        "abstract": "Confidential Virtual Machines (CVMs) are increasingly deployed to secure proprietary workloads and data in multi-tenant cloud environments. However, the Trusted Computing Base (TCB) of CVMs includes a complex and potentially buggy kernel network stack, in which any vulnerability can compromise their security guarantees. We present Vsock-net, a novel paravirtualized network delegation architecture for Linux-based CVMs that leverages the virtio-vsock device to transparently proxy guest network traffic to the host, completely eliminating the TCP/IP stack from the guest TCB. Vsock-net optimizes the network data path to reduce the performance overhead typically associated with network delegation, while enhancing virtio-vsock to meet the demands of cloud workloads. The evaluation of our Linux Vsock-net prototype on KVM demonstrates that it significantly outperforms the state-of-the-art approach. Furthermore, we show that reducing TCB for security does not compromise efficiency: Vsock-net can outperform de facto virtio-net configurations that rely on a full in-guest Linux TCP/IP stack. In addition, our virtio-vsock optimizations substantially improve performance over mainline virtio-vsock, enabling a highly efficient communication channel within the virtualization infrastructure.",
+        "authors": [
+            "Yun-Tang Chang",
+            "Hao-Jung Wei",
+            "Shih-Wei Li"
+        ],
+        "categories": [
+            "cs.CR",
+            "cs.NI",
+            "cs.OS"
+        ],
+        "id": "http://arxiv.org/abs/2612.02371v1",
+        "submit_date": "2026-12-01",
+        "relevant": false,
+        "indexed_date": "2026-12-03"
+    },
+    "http://arxiv.org/abs/2612.02176v1": {
+        "title": "Hotness Fragmentation Limits Linux Proactive Reclaim: An Experimental Study of Object Placement, zswap, and cgroup v2 memory.reclaim",
+        "link": "http://arxiv.org/abs/2612.02176v1",
+        "abstract": "Data centers reclaim memory from running jobs to fit more work on each server, but Linux decides what to reclaim one 4 KiB page at a time while applications use memory one small object at a time. Banakar et al. (2026) call the resulting waste hotness fragmentation: a single frequently used object keeps an entire page resident, together with the cold bytes around it. This paper measures how much memory that costs a stock Linux kernel. A purpose-built C workload places the same number of hot 64-byte objects in a 4 GiB arena either scattered at random or packed contiguously, and a driver reclaims memory in steps through cgroup v2 memory.reclaim into zswap with disk writeback disabled. Across 36 runs (two layouts, hot sets of 1%, 5% and 20%, lz4 and zstd compressors, three repetitions), packing saved 40.0-69.7% of memory, while scattering saved 0-37.0%. At a 5% hot set the gap was 48.0% against 1.9% with lz4. With the compression ratio measured from zswap's counters, savings matched a simple model, the fraction of pages holding no hot object times one minus the inverse compression ratio, to within one percentage point in every configuration, and to within 0.02 points when measured against the arena alone. Reclaiming cold pages caused no lasting slowdown; reclaiming beyond them evicted hot pages that faulted straight back in, costing a median 1.3-2.7 times the baseline loop time while saving nothing. Two validity problems found during pilot runs, swap readahead and shared-cache timing noise, are reported with their fixes.",
+        "authors": [
+            "Lin Ju"
+        ],
+        "categories": [
+            "cs.OS",
+            "cs.PF"
+        ],
+        "id": "http://arxiv.org/abs/2612.02176v1",
+        "submit_date": "2026-12-01",
+        "relevant": false,
+        "indexed_date": "2026-12-03"
     }
 }
