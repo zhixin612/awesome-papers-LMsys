@@ -3,8 +3,8 @@
 
 # Daily Arxiv Papers (LMSys)
 
-![Static Badge](https://img.shields.io/badge/total_papers-3850-blue?logo=gitbook)
-![Static Badge](https://img.shields.io/badge/update-2026.12.03-red?logo=fireship)
+![Static Badge](https://img.shields.io/badge/total_papers-3865-blue?logo=gitbook)
+![Static Badge](https://img.shields.io/badge/update-2026.12.04-red?logo=fireship)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.DC-green)](https://arxiv.org/list/cs.DC/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.OS-green)](https://arxiv.org/list/cs.OS/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.LG-green)](https://arxiv.org/list/cs.LG/recent)
@@ -24,6 +24,38 @@
 **🔖TAGS**:`serving` `training` `offline` `thinking` `RL` `MoE` `RAG` `video` `multi-modal` `sparse` `quantization` `offloading` `hardware` `storage` `kernel` `diffusion` `agentic` `edge` `networking`
 
 ---
+### 2026-12-04
+* `serving` `offloading` `disaggregation` [XPool: A Zero-Redundancy, Near-Zero-Overhead Multi-Tier KV Pool for Sparse-Attention LLM Serving](http://arxiv.org/abs/2612.05921v1)
+  > **TL;DR**: Addresses KV cache redundancy and inefficiency in multi-tier KV offloading for sparse-attention LLM serving. Proposes XPool, a zero-redundancy pool with token-level manager and pause-gated PCIe handling. Achieves up to 3.44x active decode batch size and 62.6% higher throughput over GPU-only serving.
+* `training` `kernel` [HyperInfraRSI: Evidence-Guided Optimization of Distributed Model Training](http://arxiv.org/abs/2612.05885v1)
+  > **TL;DR**: Proposes HyperInfraRSI, an agent-driven system for optimizing distributed training via configuration changes and iterative self-improvement. Achieves 5.69x throughput gain (MFU 6.41% to 36.44%) on Qwen3.5-9B at fixed work.
+* `serving` `agentic` [RSInfer: Re-architecting LLM Serving Engines for Fast, Safe, and Accountable Self-Improvement](http://arxiv.org/abs/2612.05815v1)
+  > **TL;DR**: Addresses slow restarts and unsafe updates in LLM serving engines during agent-driven Recursive Self-Improvement (RSI). Proposes RSInfer, a re-architected engine with statically checked control-plane contracts and a microkernel for fast code reloads and safe state management. Achieves 1.00-2.22 second updates (32x-99x faster) and 19.0%-31.8% higher output throughput.
+* `kernel` `training` [TensorLean: Formal Verification of Production GPU Kernels](http://arxiv.org/abs/2612.05654v1)
+  > **TL;DR**: Verifies GPU kernel correctness to prevent model corruption during training. TensorLean analyzes PTX via symbolic happens-before graphs and SMT-based proof for functional correctness. Found 66 new bugs across 888 instances in frameworks like FlashAttention and DeepGEMM.
+* `serving` [Toward an Adaptive Optimizer for Generative Inference with Large Language Models](http://arxiv.org/abs/2612.05420v1)
+  > **TL;DR**: Addresses the challenge of hand-tuning LLM inference systems for diverse optimizations. Proposes a logical-physical separation abstraction with adaptive, state-dependent planning to optimize costs. Enables composition of optimization techniques for improved system autonomy and efficiency.
+* `serving` [Layer-first Prefix KV Cache Loading for Low-latency Inference on Huawei CloudMatrix](http://arxiv.org/abs/2612.05370v1)
+  > **TL;DR**: Addresses KV cache transfer latency in LLM inference via layer-first layout and fine-grained AIV operations, enabling per-layer prefetch and compute-transfer overlap. On Huawei CloudMatrix serving Qwen3-32B with 6,912 tokens, reduces P50 warm TTFT by 11.4% vs bulk SDMA.
+* `serving` `agentic` `scaling` [JS$^2$: Joint Scheduling and Speculative Decoding for Efficient Agentic LLM Inference](http://arxiv.org/abs/2611.38629v2)
+  > **TL;DR**: Addresses high job completion time in agentic LLM inference due to queueing delays at scale. Proposes JS$^2$, which jointly optimizes scheduling (prioritizing tasks with fewer remaining LLM steps) and adaptive speculative decoding using load estimation and offline profiling. Achieves up to 2.10$	imes$ speedup in average JCT over baselines.
+* `serving` `video` `scaling` [Reflex: Serving Interactive World Models in Real Time](http://arxiv.org/abs/2612.05223v1)
+  > **TL;DR**: Proposes Reflex, a system for real-time serving of interactive video generation models via elastic runtime execution featuring RDMA transfers and KV rollback, and real-time scheduling. Achieves up to 66.3% reduction in playback stall ratio on a 32-GPU cluster over baselines.
+* `offline` `scaling` `networking` [xInfer: Elastic Parallelism and Load Balancing for Long-Tail Offline LLM Inference](http://arxiv.org/abs/2612.05145v1)
+  > **TL;DR**: Addresses inefficiencies in offline LLM inference due to skewed output lengths through elastic parallelism switching and a distributed overflow queue. Uses a performance model to dynamically adapt tensor-parallelism groups and load balancing across nodes, achieving up to 1.49x speedup over vLLM/SGLang.
+* `serving` `MoE` `networking` [MiniMesh: Breaking Interconnect, DVFS, and Routing Walls for Distributed LLM Inference on Commodity Apple Silicon Clusters](http://arxiv.org/abs/2612.03838v2)
+  > **TL;DR**: Addresses distributed LLM inference inefficiencies on commodity Apple Silicon clusters due to interconnect, DVFS, and MoE routing walls. Designs MiniMesh with 1-hop dual-fabric ring, speculative rollback, and GPU keep-warm for 23.63 tok/s on 35B MoE (1.55x over baseline).
+* `serving` `agentic` `edge` [System-Level Pipeline Architectures for Eliminating Inference and Data Redundancy in Autonomous Robots](http://arxiv.org/abs/2612.04953v1)
+  > **TL;DR**: Examines system-level methods to eliminate inference redundancy in autonomous robots. Surveys approaches via scheduling, reuse, and execution techniques. Highlights efficiency gains such as reduced latency and task performance across models.
+* `agentic` `serving` [ShadowTool: Advancing Serverless Workflows Ahead of Agent Decisions](http://arxiv.org/abs/2612.04925v1)
+  > **TL;DR**: Addresses high latency and token costs from repeated model decisions in LLM agent workflows. Proposes ShadowTool, a runtime that predicts tool dependencies to speculatively precompute multiple steps without agent calls, delivering results early. Reduces task time by 47.1% and token consumption by 72.9% over serial ReAct.
+* `RAG` `serving` `networking` [Where Should the Vectors Live? Locality-Aware Retrieval for RAG on Geo-Distributed SQL](http://arxiv.org/abs/2611.38297v2)
+  > **TL;DR**: Addresses high retrieval latency in geo-distributed RAG systems. Proposes LARR, a locality-aware router that searches the home region first and conditionally fans out, matching hit@10 (70.7% vs. 70.5%) with 5.9x lower mean latency.
+* `training` `MoE` `networking` [ScaleWeave: Unified 2D Scaling for Large Model Training in Scale-up Domains](http://arxiv.org/abs/2612.04762v1)
+  > **TL;DR**: Investigates communication inefficiency in scaling large model training on high-bandwidth GPU domains. Introduces ScaleWeave, a 2D parallel framework with unified abstraction, communication-driven policies, and MoE support. Achieves up to 1.53× throughput improvement and 40.6% faster iterations on a 64-GPU system.
+* `storage` [High-Efficient Deduplication for Cloud-Native AI Container Images](http://arxiv.org/abs/2612.05677v1)
+  > **TL;DR**: Addresses high storage consumption and startup latency in cloud-native AI container images. Introduces SLIDE, a deduplication system that clusters similar image regions, defers locality-violating reuse, and uses per-image bitmaps and paged blob metadata. Reduces storage footprint and startup latency significantly.
+
 ### 2026-12-03
 * `kernel` `serving` `diffusion` [Lightning Context Parallel](http://arxiv.org/abs/2612.04363v1)
   > **TL;DR**: Addresses inefficient context parallelism in attention for long sequences by fusing communication into a single FlashAttention-4 kernel that overlaps data transfer and compute within thread blocks. Achieves up to 1.39x kernel speedup and reduces transformer latency by up to 35% on image diffusion.
