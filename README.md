@@ -3,8 +3,8 @@
 
 # Daily Arxiv Papers (LMSys)
 
-![Static Badge](https://img.shields.io/badge/total_papers-3865-blue?logo=gitbook)
-![Static Badge](https://img.shields.io/badge/update-2026.12.04-red?logo=fireship)
+![Static Badge](https://img.shields.io/badge/total_papers-3874-blue?logo=gitbook)
+![Static Badge](https://img.shields.io/badge/update-2026.12.07-red?logo=fireship)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.DC-green)](https://arxiv.org/list/cs.DC/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.OS-green)](https://arxiv.org/list/cs.OS/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.LG-green)](https://arxiv.org/list/cs.LG/recent)
@@ -24,6 +24,26 @@
 **🔖TAGS**:`serving` `training` `offline` `thinking` `RL` `MoE` `RAG` `video` `multi-modal` `sparse` `quantization` `offloading` `hardware` `storage` `kernel` `diffusion` `agentic` `edge` `networking`
 
 ---
+### 2026-12-07
+* `serving` `offloading` `hardware` [CENT$: Cost-Efficient Token Serving at Scale](http://arxiv.org/abs/2612.07902v1)
+  > **TL;DR**: Addresses cost-efficient KV caching for agentic LLM serving. Proposes CENT$, a hardware-software co-design using CXL-hybrid memory for remote KV caching with staging and RDMA transfers. Achieves 1.70x and 2.04x higher throughput vs. DRAM-SSD and SSD baselines on chat workload.
+* `serving` `storage` `scaling` [What a KV-Cache Trace Must Preserve for Replay](http://arxiv.org/abs/2612.07778v1)
+  > **TL;DR**: Determines essential KV-cache trace properties for replay correctness and efficiency. Proposes preserving parent references and fresh-block counts per request to optimize storage layout. Achieves 24.7-26.3% reduction in compressed identity bytes on TraceB compared to exact tries.
+* `serving` `quantization` [Run Exact, Rest Compressed: Slot-Efficient Recurrent State Caching for Hybrid LLM Serving](http://arxiv.org/abs/2612.07603v1)
+  > **TL;DR**: Addresses recurrent state memory inefficiency in hybrid LLM serving. Proposes StateTier: exact fp32 running state with compressed int8 resting states in a shared elastic memory pool. Achieves up to 2.2x serving throughput vs. full-precision SGLang without accuracy loss.
+* `serving` `disaggregation` `scaling` [DepthPivot: Moving the Prefill-Decode Boundary in LLM Serving](http://arxiv.org/abs/2612.07221v1)
+  > **TL;DR**: Proposes DepthPivot to mitigate bottlenecks in prefill-decode disaggregation by moving the handoff to intermediate layers based on load. Features adaptive online control and decode-side scheduling. Improves SLO attainment by up to 44 percentage points over baselines in evaluations.
+* `serving` `offline` `agentic` [ShadowTool: Advancing Serverless Workflows Ahead of Agent Decisions](http://arxiv.org/abs/2612.04925v2)
+  > **TL;DR**: Addresses delays and token overhead from repeated model-tool interactions in LLM agents. Proposes ShadowTool, a runtime that predicts tool dependencies to speculatively execute workflows ahead of agent decisions. Reduces mean task time by 47.1% and token consumption by 72.9% over baseline.
+* `kernel` `MoE` [WeaveProfiler: Automated Intra-Kernel GPU Profiling for Modern AI Workloads](http://arxiv.org/abs/2612.06990v1)
+  > **TL;DR**: WeaveProfiler automates intra-kernel GPU profiling for AI workloads by decoupling stage identification from probe injection with validation, accurate asynchronous operation tracking. Achieves 2.9% median overhead and guides a 1.47x speedup on an MoE kernel.
+* `recommendation` `quantization` [Vector Joins in a GPU SQL Engine](http://arxiv.org/abs/2612.06699v1)
+  > **TL;DR**: Addresses efficient vector joins in GPU SQL engines for workloads like offline recommendation. Introduces a GPU-optimized operator with fused threshold filtering and lossless vector quantization. Achieves up to 9.7x kernel speedup and 48-2600x faster query execution than DuckDB.
+* `training` `networking` [The Rank-Provenance Gap: Silent Remapping and Its Cost in Distributed LLM Training](http://arxiv.org/abs/2612.06664v1)
+  > **TL;DR**: Investigates silent rank remapping during distributed LLM training launch and its performance costs. Measures communication impacts via controlled experiments on accelerator platforms, showing 12.3% step time reduction with chassis-contiguous ordering in a 128-die setup.
+* `MoE` `serving` `scaling` [Exploiting Learned Routing Patterns for Efficient Mixture-of-Experts Inference](http://arxiv.org/abs/2612.06435v1)
+  > **TL;DR**: Addresses inefficiency in MoE inference from skewed expert routing. ExpertScaler tracks expert load, replicates hot experts within a memory budget, and dispatches tokens locally, reducing cross-node transfers by 48-72% and accelerating layers by up to 1.89x over TCP.
+
 ### 2026-12-04
 * `serving` `offloading` `disaggregation` [XPool: A Zero-Redundancy, Near-Zero-Overhead Multi-Tier KV Pool for Sparse-Attention LLM Serving](http://arxiv.org/abs/2612.05921v1)
   > **TL;DR**: Addresses KV cache redundancy and inefficiency in multi-tier KV offloading for sparse-attention LLM serving. Proposes XPool, a zero-redundancy pool with token-level manager and pause-gated PCIe handling. Achieves up to 3.44x active decode batch size and 62.6% higher throughput over GPU-only serving.

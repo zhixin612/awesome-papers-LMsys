@@ -198055,5 +198055,481 @@
         "submit_date": "2026-12-03",
         "relevant": false,
         "indexed_date": "2026-12-04"
+    },
+    "http://arxiv.org/abs/2612.07960v1": {
+        "title": "Shoal: Hundreds of docked ligands per second on a single GPU",
+        "link": "http://arxiv.org/abs/2612.07960v1",
+        "abstract": "Molecular docking predicts how small molecules bind to proteins and helps prioritize compounds for experimental testing. In ultralarge virtual screening, this calculation is repeated across billions of compounds, making computational time and cost major constraints. Acceleration with graphics processing units (GPUs) has increased docking throughput, but the memory required to sustain many simultaneous searches can limit efficient use of the hardware. Here we introduce Shoal, a Python docking engine with OpenCL and CUDA backends that combines rapid pose exploration with low GPU memory use. Cooperating GPU threads refine each candidate pose with an adaptive gradient-based optimizer, using the Vina scoring function by default. Promising, geometrically distinct poses seed subsequent search rounds, while reusable receptor interaction maps and small active ligand batches limit GPU memory use. Across 102 DUD-E targets, Shoal showed mean early enrichment similar to Uni-Dock detailed, with comparable top-ranked pose recovery on CASF-2016 and Astex. In separate screening benchmarks, configurations optimized for throughput processed 5.3 to 10.1 times as many ligands per second as Uni-Dock fast, the fastest baseline at the tested settings, across three GPU models. On a single NVIDIA RTX 4090, the CUDA backend reached 463 ligands per second. Shoal also supports flexible docking by jointly optimizing ligand poses and selected receptor side chains, improving Vina-score optimization relative to QuickVina in the tested Abl1 and CDK2 systems at high receptor flexibility. Together, these results show how coordinated search and GPU execution can reduce the computational resources required for docking, creating opportunities to screen larger compound libraries and explore additional receptor conformations within a fixed computational budget.",
+        "authors": [
+            "AkshatKumar Nigam",
+            "Jeffry Setiadi",
+            "Christoph Gorgulla"
+        ],
+        "categories": [
+            "q-bio.BM",
+            "cs.DC",
+            "physics.chem-ph",
+            "physics.comp-ph",
+            "q-bio.QM"
+        ],
+        "id": "http://arxiv.org/abs/2612.07960v1",
+        "submit_date": "2026-12-04",
+        "relevant": false,
+        "indexed_date": "2026-12-07"
+    },
+    "http://arxiv.org/abs/2612.07910v1": {
+        "title": "A Complexity Trichotomy for Distributed Testing of Minor-Closed Properties in Bounded-Degree Networks",
+        "link": "http://arxiv.org/abs/2612.07910v1",
+        "abstract": "We study distributed property testing of minor-closed graph properties in the $\\textsf{CONGEST}$ model on bounded-degree networks. Minor-closed properties capture many fundamental graph classes, including planar graphs, series-parallel graphs, and bounded-treewidth graphs. Given a parameter $ε\\in (0,1)$ and a minor-closed property $\\mathcal{P}$, the goal is to accept every graph $G \\in \\mathcal{P}$ (all vertices output \\textsf{accept}) and to reject any graph that is $ε$-far from $\\mathcal{P}$ (at least one vertex outputs \\textsf{reject}).\n  Our main contribution is a \\emph{complexity trichotomy}, with an explicit and decidable characterization. We show that every minor-closed property $\\mathcal{P}$ falls into exactly one of three classes: (i) \\emph{local}, where property testing can be performed in $O_{ε,Δ}(1)$ rounds; (ii) \\emph{intermediate}, with round complexity $Θ_{ε,Δ}(\\log n)$; or (iii) \\emph{global}, where $Θ_{ε,Δ}(D)$ rounds are necessary and sufficient, with $D$ and $Δ$ being the diameter and maximum degree of $G$, respectively. All upper bounds are achieved in the deterministic $\\textsf{CONGEST}$ model, while all lower bounds hold even in the randomized $\\textsf{LOCAL}$ model. Furthermore, we provide a centralized algorithm that, given the finite list of forbidden minors defining $\\mathcal{P}$, determines which of the three classes $\\mathcal{P}$ belongs to. As a corollary, we show that for any closed surface $Σ$, the round complexity of distributed property testing for the class $\\mathcal{P}_Σ$ of graphs embeddable in $Σ$ is $Θ_{ε,Δ}(\\log n)$. Previously, such a bound was known only for the case where $Σ$ is the sphere, that is, when $\\mathcal{P}_Σ$ is the class of planar graphs, due to Levi, Medina, and Ron (PODC 2018 \\& \\emph{Distributed Computing} 2021).",
+        "authors": [
+            "Yi-Jun Chang",
+            "Yi-Xuan Lee"
+        ],
+        "categories": [
+            "cs.DC"
+        ],
+        "id": "http://arxiv.org/abs/2612.07910v1",
+        "submit_date": "2026-12-04",
+        "relevant": false,
+        "indexed_date": "2026-12-07"
+    },
+    "http://arxiv.org/abs/2612.07902v1": {
+        "title": "CENT$: Cost-Efficient Token Serving at Scale",
+        "link": "http://arxiv.org/abs/2612.07902v1",
+        "abstract": "KV reuse reduces redundant computation in agentic LLM serving, but shifts the economic burden toward retaining and retrieving large amounts of context. DRAM-backed caches provide fast access at high capacity and power costs, while SSD-backed caches offer economical capacity but incur retrieval and host-side I/O overheads. We present CENTS (Cost-EfficieNt Token serving at Scale), a remote KV caching system that co-designs CXL-hybrid memory hardware and serving software for cost-efficient token serving. Its key insight is to manage limited device DRAM as an explicit staging space whose lifecycle follows prefix retrieval and GPU transfer completion. By coordinating KV placement, device-side staging, and GPUDirect RDMA transfers, CENTS serves a terabyte-scale shared KV pool with a small DRAM footprint. Across the Opus 4.5 and Kimi-K2 coding-agent workloads and LMSYS-Chat-1M, CENTS retains 82.7%, 95.2%, and 75.5% of DRAM-only throughput, respectively. A more detailed comparison on the chat workload shows that CENTS achieves 1.70$\\times$ and 2.04$\\times$ higher throughput than optimized software-managed DRAM-SSD and SSD-backed caching, respectively.",
+        "authors": [
+            "Hakbeom Jang",
+            "Inho Song",
+            "Younghun Min",
+            "Junki Park",
+            "Hoshik Kim",
+            "Sam H. Noh",
+            "Jongryool Kim"
+        ],
+        "categories": [
+            "cs.DC"
+        ],
+        "id": "http://arxiv.org/abs/2612.07902v1",
+        "submit_date": "2026-12-04",
+        "relevant": true,
+        "tags": [
+            "serving",
+            "offloading",
+            "hardware"
+        ],
+        "tldr": "Addresses cost-efficient KV caching for agentic LLM serving. Proposes CENT$, a hardware-software co-design using CXL-hybrid memory for remote KV caching with staging and RDMA transfers. Achieves 1.70x and 2.04x higher throughput vs. DRAM-SSD and SSD baselines on chat workload.",
+        "indexed_date": "2026-12-07"
+    },
+    "http://arxiv.org/abs/2612.07806v1": {
+        "title": "Verifiable Task Lifecycles for Autonomous Economic Agents Using Distributed Ledgers",
+        "link": "http://arxiv.org/abs/2612.07806v1",
+        "abstract": "Autonomous agents select services and perform economic actions within delegated tasks. Existing protocols support individual payments and service calls, but do not by themselves ensure that purchases remain consistent with a delegated task or make its recorded history independently verifiable. This paper proposes a DLT-backed lifecycle that relates delegated intent, runtime-selected actions, payments, and evidence within a persistent task instance. A lifecycle controller evaluates proposed actions against delegated constraints and previous results. An independent verifier reconstructs the recorded history from DLT state and committed off-chain artifacts, checks bindings and transition order, and re-evaluates admission under the committed policy. The approach is formalized and implemented with an LLM planner and x402 payments on Base Sepolia. The evaluation demonstrates task-level control of autonomous economic interactions, permitting alternative service purchases after insufficient results and preventing redundant or post-completion actions. Independent verification further detects policy violations that are not revealed by structural consistency checks. Measurements characterize transaction overhead, and integration with an independently operated x402 service demonstrates interoperability. A separate live payment test validates x402 requirements before signing and independently verifies an ERC-20 transfer. The approach combines runtime service selection with task-level economic control and independently verifiable recorded decisions across trust boundaries.",
+        "authors": [
+            "Felix Härer"
+        ],
+        "categories": [
+            "cs.DC",
+            "cs.AI"
+        ],
+        "id": "http://arxiv.org/abs/2612.07806v1",
+        "submit_date": "2026-12-04",
+        "relevant": false,
+        "indexed_date": "2026-12-07"
+    },
+    "http://arxiv.org/abs/2612.07778v1": {
+        "title": "What a KV-Cache Trace Must Preserve for Replay",
+        "link": "http://arxiv.org/abs/2612.07778v1",
+        "abstract": "One parent reference and one fresh-block count per request reconstruct which complete prompt prefixes share KV-cache identity. Given a fixed touch sequence, corresponding initial state and policy inputs, this relation preserves serial replay under label-equivariant transitions. Across six public traces, source and decoded releases agree on aggregate counts and parsed-hole digests in twelve x86 PrefixSim comparisons, each policy covering 1,113,046 requests and 1,293,782,180 complete-block occurrences. In two 20,000-request windows, the chronological layout uses 24.7--26.3% fewer compressed identity bytes on TraceB and 10.4--10.7% fewer on Chutes than an exact sorted trie under matched codecs. The size ordering reverses under zstd on a six-request synthetic fixture. In timestamp LRU replay at 8,192 blocks, widening admission from one to 128 workers raises the served-block hit rate and lowers the offered-block rate on TraceA, Thinking and FreeInference. In a pilot comparing one-token SGLang requests with a short-service simulator, client submission and simulator admission orders differ on FreeInference. On the held-out window, final-page-adjusted aggregate errors stay within 0.36% while per-request agreement is 91.13--92.33%.",
+        "authors": [
+            "Zixin Jia",
+            "Chengzhu Zhang",
+            "Siwei Chen",
+            "Qianyi Zhou",
+            "Huixuan Liang"
+        ],
+        "categories": [
+            "cs.DC"
+        ],
+        "id": "http://arxiv.org/abs/2612.07778v1",
+        "submit_date": "2026-12-04",
+        "relevant": true,
+        "tags": [
+            "serving",
+            "storage",
+            "scaling"
+        ],
+        "tldr": "Determines essential KV-cache trace properties for replay correctness and efficiency. Proposes preserving parent references and fresh-block counts per request to optimize storage layout. Achieves 24.7-26.3% reduction in compressed identity bytes on TraceB compared to exact tries.",
+        "indexed_date": "2026-12-07"
+    },
+    "http://arxiv.org/abs/2612.07696v1": {
+        "title": "Short Signature-Free Transactions in Byzantine Consensus",
+        "link": "http://arxiv.org/abs/2612.07696v1",
+        "abstract": "User signatures on transactions dominate the bandwidth of a post-quantum blockchain, as standardized signature schemes are over $10\\times$ larger than their elliptic-curve counterparts. We revisit an idea that dates back to PBFT, in which a user shares a symmetric key with every validator and authenticates a transaction with one message authentication code (MAC) per validator. We make two observations. First, each validator verifies only its own MAC, so the proposer can send each validator that one MAC instead of broadcasting all of them. Second, we show that by carefully designing the underlying consensus protocol, it is possible to securely truncate each MAC to just a few bits. Together, these observations reduce the data each validator receives per transaction from a post-quantum signature to a few-bit tag, which is far shorter than even an elliptic-curve signature. We integrate this idea into Simplex (Chan-Pass TCC '23), for $n \\geq 5f+1$, without introducing any additional rounds of communication.",
+        "authors": [
+            "Patrick O'Grady",
+            "Guru-Vamsi Policharla"
+        ],
+        "categories": [
+            "cs.DC",
+            "cs.CR"
+        ],
+        "id": "http://arxiv.org/abs/2612.07696v1",
+        "submit_date": "2026-12-04",
+        "relevant": false,
+        "indexed_date": "2026-12-07"
+    },
+    "http://arxiv.org/abs/2612.07691v1": {
+        "title": "A multi-trajectory feasibility pump with shared-matrix batched PDLP on Ascend neural processing units",
+        "link": "http://arxiv.org/abs/2612.07691v1",
+        "abstract": "The feasibility pump (FP) alternates integer rounding with linear programming (LP) projections onto the continuous relaxation. Exploring multiple trajectories from one root relaxation diversifies integer targets within a time budget, but separate per-trajectory projection LPs create a throughput bottleneck. For binary and mixed-binary programs, these LPs share the constraint matrix $A$ and bounds across trajectories and pump rounds, differing only in their objectives. Exploiting this property, we propose MT-FP, a primal heuristic combining multi-trajectory FP, shared-matrix batched PDLP (the Primal-Dual Hybrid Gradient method for LP), and sparse matrix-dense matrix multiplication (SpMM). Batched PDLP lets each trajectory adapt its own step size and primal weight and make its own restart and termination decisions, while stacking all iterates into dense matrices multiplied by $A$ and $A^\\top$. We implement MT-FP on an Ascend neural processing unit (NPU) and test it on 159 MIPLIB 2017 instances over three seeds (477 runs each, 600-second limit). Eight SpMM trajectories raise feasible runs from 136 to 148 over a single-trajectory sparse matrix-vector multiplication (SpMV) baseline and, on 132 joint successes, improve incumbents in 112 runs and cut mean time to first feasibility by 14.73 seconds. An ablation with eight trajectories isolates each mechanism: repeated SpMV improves incumbents but slows mean first-feasible time by 3.32 seconds, whereas SpMM raises median LP iterations $2.80\\times$, doubles completed pump rounds, and cuts mean first-feasible time by 23.99 seconds. Trajectory width and block multiplication are therefore jointly necessary: width diversifies the search; SpMM turns it into faster, higher-quality solutions.",
+        "authors": [
+            "Longfei Wang",
+            "Junyan Liu",
+            "Fan Zhang",
+            "Xianfei Jin",
+            "Zhuo Liu",
+            "Yuan Wang",
+            "Jie Sun",
+            "Xiaodong Luo"
+        ],
+        "categories": [
+            "cs.DC",
+            "math.OC"
+        ],
+        "id": "http://arxiv.org/abs/2612.07691v1",
+        "submit_date": "2026-12-04",
+        "relevant": false,
+        "indexed_date": "2026-12-07"
+    },
+    "http://arxiv.org/abs/2612.07603v1": {
+        "title": "Run Exact, Rest Compressed: Slot-Efficient Recurrent State Caching for Hybrid LLM Serving",
+        "link": "http://arxiv.org/abs/2612.07603v1",
+        "abstract": "Hybrid language models replace most attention layers with linear-attention or state-space layers that carry a fixed-size recurrent state. In serving, this state is the scarce resource: prefix caching needs copies of it, and engines either reserve several full-precision state slots per request, which caps concurrency while memory sits idle, or compress the running state, which costs up to 11 points of reasoning accuracy. We show that this dilemma comes from giving one precision to two different uses of the state. A running state is rewritten at every token, so its rounding errors accumulate in proportion to a head's memory length; a resting state, held as a snapshot or a cached prefix, is rounded once, and we prove that the recurrence contracts this error and bounds it per output channel when the state is quantized along its value axis. StateTier therefore runs exact and rests compressed: each request owns a single fp32 running state, every resting copy is an int8 checkpoint allocated on demand, and one elastic memory pool is shared by running states, checkpoints and the KV cache. On production hybrid models from two architecture families, StateTier preserves fp32 accuracy and delivers up to 2.2x the serving throughput of the best exact configuration of SGLang, with no calibration data and no memory split to tune.",
+        "authors": [
+            "Runguo Li",
+            "Dezhen Lu",
+            "Lingxiang Gao"
+        ],
+        "categories": [
+            "cs.LG",
+            "cs.CL",
+            "cs.DC"
+        ],
+        "id": "http://arxiv.org/abs/2612.07603v1",
+        "submit_date": "2026-12-04",
+        "relevant": true,
+        "tags": [
+            "serving",
+            "quantization"
+        ],
+        "tldr": "Addresses recurrent state memory inefficiency in hybrid LLM serving. Proposes StateTier: exact fp32 running state with compressed int8 resting states in a shared elastic memory pool. Achieves up to 2.2x serving throughput vs. full-precision SGLang without accuracy loss.",
+        "indexed_date": "2026-12-07"
+    },
+    "http://arxiv.org/abs/2612.07442v1": {
+        "title": "Minority Dynamics with Small Samples",
+        "link": "http://arxiv.org/abs/2612.07442v1",
+        "abstract": "We study the $k$-Minority dynamics for binary agreement among $n$ agents, introduced by Becchetti, Clementi, Pasquale, Trevisan, Vacus, and Ziccardi (SODA'24). In each synchronous round, every non-source agent independently samples $k$ agents uniformly at random and adopts the less frequent opinion present in its sample. Despite favoring minority opinions and exhibiting highly non-monotone behavior, the protocol can reach consensus rapidly: Becchetti et al.\\ proved an $O(\\ln^2 n)$ high-probability bound on the consensus time for $k=Ω(\\sqrt{n\\ln n})$, both without and with an indistinguishable source that never changes its opinion. In contrast, D'Archivio and Vacus (DISC'24) showed that every memoryless protocol using $k=O(1)$ samples requires polynomial time in the presence of a source.\n  We prove that $k$-Minority reaches consensus from every source-free initial configuration in $O(\\ln^2 n/\\ln k)$ rounds with high probability, for all $k\\ge(\\ln n)^{2.1}$ and $k=n^{o(1)}$, subject to a logarithmic residue condition on $n$ and $k$. The same bound holds with at most $\\sqrt{k}/(\\ln n)^{2.1}$ sources sharing one opinion, whenever this threshold is at least one. For any fixed $φ\\ge2.1$, the residue condition holds for a constant fraction of the sample sizes $k\\in [(\\ln n)^φ,2(\\ln n)^φ]$. We complement our upper bound with a nearly-matching lower bound of $Ω(\\ln^2 n/(\\ln k\\,\\ln\\ln n))$ without sources. We also identify slow-convergence regimes: under a different residue condition, a source can force a consensus time of $\\exp(Ω(k))$ with high probability; without sources, we prove a lower bound of $\\exp(n^{Ω(1)})$ for sample sizes below a logarithmic threshold. Our analysis combines a contraction argument based on a positive sub-eigenvector with stochastic tracking of deterministic trajectories.",
+        "authors": [
+            "George Giakkoupis",
+            "Dimitrios Los",
+            "Thomas Sauerwald",
+            "Isabella Ziccardi"
+        ],
+        "categories": [
+            "cs.DC"
+        ],
+        "id": "http://arxiv.org/abs/2612.07442v1",
+        "submit_date": "2026-12-04",
+        "relevant": false,
+        "indexed_date": "2026-12-07"
+    },
+    "http://arxiv.org/abs/2612.07439v1": {
+        "title": "urgap - unified resource governance and data provenance",
+        "link": "http://arxiv.org/abs/2612.07439v1",
+        "abstract": "Data intensive research now depends on repeated processing of large file collections, yet current practice often duplicates effort and obscures lineage. We describe urgap, a cloud-native framework for file-based data engineering that makes identity and provenance intrinsic to every artifact. To achieve this, urgap relies on location-agnostic data identity captured by the urgap canonical file signature (ucfs) and \"Provenance as Code\" (PaC) architecture. Outputs carry their own history, enabling safe reuse and automatic skipping of redundant steps across projects and platforms. Furthermore, urgap enables standardized microservices and exposure of all encapsulated processes as RESTful endpoints and Model Context Protocol (MCP) servers, the executors of modern agentic AI approaches. This paper presents urgap as an open-source foundation for file-based data engineering that facilitates standardized data provenance, aligns with FAIR principles, and addresses the increasingly distributed nature of data generation and consumption in rapidly developing environments. It reduces operational costs and environmental impact while enhancing adaptability to emerging technologies and ensuring compatibility across cloud providers and orchestration platforms.",
+        "authors": [
+            "Christian Fufezan",
+            "Tristan Ranff",
+            "Valentin Petzold",
+            "Manuel Kösters",
+            "Artyom Vlasov",
+            "Sebastian A. Leidel"
+        ],
+        "categories": [
+            "cs.DC"
+        ],
+        "id": "http://arxiv.org/abs/2612.07439v1",
+        "submit_date": "2026-12-04",
+        "relevant": false,
+        "indexed_date": "2026-12-07"
+    },
+    "http://arxiv.org/abs/2612.07221v1": {
+        "title": "DepthPivot: Moving the Prefill-Decode Boundary in LLM Serving",
+        "link": "http://arxiv.org/abs/2612.07221v1",
+        "abstract": "Prefill-Decode (PD) disaggregation is used to run the two phases of LLM serving on separate GPU pools, but each request is handed off to the decode pool only after the final model layer. Thus, prompt computation is entirely performed on the prefill GPUs, which become a queueing bottleneck under bursty workloads, while decode GPUs retain spare capacity. Existing systems reorder requests, redirect them, or split prompts by tokens, but none considers splitting a single request across the GPU pools by layer. We present DepthPivot, which moves the handoff boundary to an intermediate layer based on the current load of both GPU pools, so decode GPUs run the remaining layers alongside ongoing decoding. Specifically, an online controller adapts the split to the load of both prefill and decode GPU pools, and a decode-side scheduler chooses the chunk size for the remaining prompt computation based on the Time-Per-Output-Token (TPOT) margins of active decode requests. We implement DepthPivot on vLLM and evaluate it on production-derived and synthetic traces across two 4-GPU testbeds and models ranging from 4B to 24B; across 19 settings, it improves global Service-Level-Objective (SLO) attainment over the strongest baseline by a median of 23 and up to 44 percentage points. We will release the source code to support reproducibility and further investigations.",
+        "authors": [
+            "Hao Zhou",
+            "Long Zhou",
+            "Mëmëdhe Ibrahimi",
+            "Sebastiano Miano",
+            "Xin Zhang",
+            "Zheng Zhang",
+            "Francesco Musumeci",
+            "Massimo Tornatore"
+        ],
+        "categories": [
+            "cs.DC"
+        ],
+        "id": "http://arxiv.org/abs/2612.07221v1",
+        "submit_date": "2026-12-04",
+        "relevant": true,
+        "tags": [
+            "serving",
+            "disaggregation",
+            "scaling"
+        ],
+        "tldr": "Proposes DepthPivot to mitigate bottlenecks in prefill-decode disaggregation by moving the handoff to intermediate layers based on load. Features adaptive online control and decode-side scheduling. Improves SLO attainment by up to 44 percentage points over baselines in evaluations.",
+        "indexed_date": "2026-12-07"
+    },
+    "http://arxiv.org/abs/2612.04925v2": {
+        "title": "ShadowTool: Advancing Serverless Workflows Ahead of Agent Decisions",
+        "link": "http://arxiv.org/abs/2612.04925v2",
+        "abstract": "LLM agents use tools to execute computational workflows, with serverless platforms offering on-demand execution. Repeated model decisions between tool calls introduce delays and repeated context processing. Speculative execution can hide tool latency, but returning results only after matching agent requests preserves these decisions and their token costs. We present ShadowTool, a runtime that turns advance tool computation into fewer model decisions and lower token cost. By predicting tool dependencies from serverless runtime observations, ShadowTool advances multiple computation steps without intervening model decisions and delivers the completed results together before the next model request. This gives the agent results ahead of its anticipated calls, substantially reducing interaction rounds and token consumption. We evaluate ShadowTool against SOTA systems and controlled baselines on ShadowBench, our 524-task suite. ShadowTool reduces mean task time and token consumption by 47.1% and 72.9% over serial ReAct, and by 28.0% and 35.9% over Batch ReAct. Under Poisson arrivals simulating production resource contention, it reduces mean end-to-end latency by up to 56.9% over PASTE-like speculative execution.",
+        "authors": [
+            "Shaoxuan Zhou",
+            "Wanqing Long",
+            "Hancheng Lu",
+            "Baolin Chong",
+            "Yuhan Wang",
+            "Fengqian Guo"
+        ],
+        "categories": [
+            "cs.DC"
+        ],
+        "id": "http://arxiv.org/abs/2612.04925v2",
+        "submit_date": "2026-12-04",
+        "relevant": true,
+        "tags": [
+            "serving",
+            "offline",
+            "agentic"
+        ],
+        "tldr": "Addresses delays and token overhead from repeated model-tool interactions in LLM agents. Proposes ShadowTool, a runtime that predicts tool dependencies to speculatively execute workflows ahead of agent decisions. Reduces mean task time by 47.1% and token consumption by 72.9% over baseline.",
+        "indexed_date": "2026-12-07"
+    },
+    "http://arxiv.org/abs/2612.06990v1": {
+        "title": "WeaveProfiler: Automated Intra-Kernel GPU Profiling for Modern AI Workloads",
+        "link": "http://arxiv.org/abs/2612.06990v1",
+        "abstract": "Modern AI workloads rely on complex GPU kernels, such as warp-specialized and deeply pipelined kernels, whose optimization requires per-warp timelines that vendor hardware profilers do not provide. As AI coding agents increasingly optimize such kernels, these timelines must come from agent-native instrumentation that runs automatically and reliably. Existing intra-kernel software profilers fall short in three ways: they need manual probe placement, and automating it with free-form LLM code edits is error-prone and leaves trace correctness unchecked; most of them treat asynchronous operations as synchronous, hiding in-flight pipeline depth and wait stalls; and their heavy register or shared-memory usage can cause spills or occupancy drops. To address these limitations, we present WeaveProfiler, an agent-native intra-kernel profiling framework. WeaveProfiler decouples LLM stage identification from deterministic probe injection and closed-loop validation. It pairs each asynchronous operation with the wait that completes it, within and across warps, to track in-flight pipeline depth and wait stalls. It keeps each warp's write position in a single register and uses no shared-memory buffer, minimizing spills and occupancy drops. Across CUDA C++, HIP C++, Triton, and CuTeDSL on NVIDIA and AMD GPUs, WeaveProfiler yields validated timelines on 15 kernels, including production kernels, at a 2.9% median overhead and guides a 1.47x speedup on an 8xH20 MoE kernel by exposing idle bubbles and serialized communication.",
+        "authors": [
+            "Ziyu Huang",
+            "Antian Liang",
+            "Tianwei Qiao",
+            "Sicheng He",
+            "Hongzhe Yan",
+            "Weihan Zeng",
+            "Xinhao Luo",
+            "Zihan Liu",
+            "Minyi Guo",
+            "Shixuan Sun",
+            "Xuefeng Liu",
+            "Chao Jiang",
+            "Limin Xiao",
+            "Weifeng Zhang",
+            "Qingyun Chen",
+            "Jingwen Leng"
+        ],
+        "categories": [
+            "cs.DC"
+        ],
+        "id": "http://arxiv.org/abs/2612.06990v1",
+        "submit_date": "2026-12-04",
+        "relevant": true,
+        "tags": [
+            "kernel",
+            "MoE"
+        ],
+        "tldr": "WeaveProfiler automates intra-kernel GPU profiling for AI workloads by decoupling stage identification from probe injection with validation, accurate asynchronous operation tracking. Achieves 2.9% median overhead and guides a 1.47x speedup on an MoE kernel.",
+        "indexed_date": "2026-12-07"
+    },
+    "http://arxiv.org/abs/2612.06898v1": {
+        "title": "A Blockchain-Enabled Integrity Verification: A Framework for LHashMov Spatiotemporal Indexing",
+        "link": "http://arxiv.org/abs/2612.06898v1",
+        "abstract": "LHashMov is a linear-hash-based spatiotemporal index that supports amortized O(1) insertion and update for moving objects, but cannot detect unauthorized changes to stored coordinates or timestamps. This paper introduces the Blockchain Integrity Layer (BIL), a decoupled commitment scheme that adds tamper detection without modifying LHashMov's internal structures. We analyse BIL-D, a SHA-256 design with hybrid batch-and-time commits and lag-tolerant validation, define its threat model, and prove that a valid verdict implies equality with the last committed record. We show that timestamp-based deferral causes false negatives under commit lag and enables attacks using modified timestamps or forged higher-timestamp copies. We then propose BIL-P, a pending-aware verifier using a keyed, hash-chained, externally anchored ledger and an audit pass, providing exact verification under any commit policy. Experiments on a Brinkhoff-generated workload over the Oldenburg road network show that synchronous BIL detects coordinate perturbations without false positives or negatives at tamper rates up to 50%. In a twelve-attack evaluation, BIL-D misses timestamp-raising, forged-copy, and in-lag attacks, while BIL-P detects all without false positives. HMAC prevents ledger rewriting, and auditing detects rollback and deletion. Against adaptive attacks on queued commitments, BIL-D misses 1 - 1/B of attacks, while BIL-P misses none. BIL's per-record commit cost is 2.2-7.1 times lower than a single-leaf Merkle update. With eight threads, sharded BIL reaches 1.74 million commits per second, compared with 0.06 million for a globally locked Merkle tree. Verification overhead depends on the underlying index, so absolute per-record cost is more portable than relative query latency. Scalability beyond the measured range is projected, not experimentally established.",
+        "authors": [
+            "Natalia Chaudhry",
+            "Muhammad Murtaza Yousaf"
+        ],
+        "categories": [
+            "cs.DC",
+            "cs.CR"
+        ],
+        "id": "http://arxiv.org/abs/2612.06898v1",
+        "submit_date": "2026-12-04",
+        "relevant": false,
+        "indexed_date": "2026-12-07"
+    },
+    "http://arxiv.org/abs/2612.06748v1": {
+        "title": "HeatFlow: A Non-Autoregressive Solution to the Cloud Workflow Scheduling Problem",
+        "link": "http://arxiv.org/abs/2612.06748v1",
+        "abstract": "Efficiently orchestrating large batches of data and compute-intensive workflows is a central challenge for modern cloud platforms. Existing production schedulers rely on hand-crafted heuristics that trade solution quality for speed, whereas exact approaches such as Mixed Integer Linear Programming (MILP) can deliver optimal schedules that are prohibitively slow for use in practice. We introduce HeatFlow, an MILP-aided, non-autoregressive Graph Neural Network (GNN) framework with low scheduling latency for the cloud workflow scheduling problem. HeatFlow consists of GNNs that predict an ordering of operations along with an allocation of operations to resources. The resulting \"heat maps\" are decoded using a lightweight heuristic that guarantees feasibility. Training labels are harvested offline from an MILP that accounts for all relevant constraints in the cloud environment. Experiments on the TPCH and Alibaba traces demonstrate that HeatFlow attains gaps of 5.44% and 2.91% respectively compared to the best known incumbent, and around a 53% improvement over the best heuristic baseline on the synthetic SRASearch dataset. Furthermore, experiments conducted on a simulated Kubernetes KWOK cluster validate HeatFlow's robustness, outperforming heuristic baselines on average by around 8-11% even in the presence of pod lifecycle uncertainties, highlighting the promise of learning-augmented optimization for cloud schedulers and for other similar combinatorial problems.",
+        "authors": [
+            "Vivek Anand Rajopanth",
+            "Rakesh Nagi",
+            "Asser Tantawi"
+        ],
+        "categories": [
+            "cs.DC",
+            "cs.LG",
+            "math.OC"
+        ],
+        "id": "http://arxiv.org/abs/2612.06748v1",
+        "submit_date": "2026-12-04",
+        "relevant": false,
+        "indexed_date": "2026-12-07"
+    },
+    "http://arxiv.org/abs/2612.06704v1": {
+        "title": "Alleviating Storage Bottlenecks in Cosmological Simulations via Science-Preserving Lossy Compression",
+        "link": "http://arxiv.org/abs/2612.06704v1",
+        "abstract": "Targeting support next-generation galaxy surveys, large-scale cosmological simulations are being conducted at increasingly finer resolutions, producing massive particle datasets that strain storage and I/O systems. Prior studies exploit spatial ordering to improve position compression, but those methodologies cannot be generalized to all physical domains such as velocity. We present APZ, an error-bounded lossy compressor that adapts to cosmological particle data with multiple domains and formats. For datasets with persistent IDs, APZ exploits the ID-encoded initial lattice structure to expose multidimensional correlations and improve data locality in the ID, position, and velocity fields. For ID-free datasets, APZ reorders velocities among particles with identical reconstructed positions, exploiting their interchangeability to enhance local correlation and improve compressibility. Experiments show that APZ achieves up to 235% higher compression ratios over the evaluated baselines on different cosmological datasets. We further integrate APZ into HyperMillennium (a representative cosmological application) workflow and validate its significant storage savings with negligible impacts on end-to-end performance and downstream analysis.",
+        "authors": [
+            "Chenwei Hou",
+            "Bing Lu",
+            "Fantao Zhu",
+            "Qiao Wang",
+            "Jinyang Liu",
+            "Dingwen Tao",
+            "Guangming Tan",
+            "Minyi Guo"
+        ],
+        "categories": [
+            "cs.DC"
+        ],
+        "id": "http://arxiv.org/abs/2612.06704v1",
+        "submit_date": "2026-12-04",
+        "relevant": false,
+        "indexed_date": "2026-12-07"
+    },
+    "http://arxiv.org/abs/2612.06699v1": {
+        "title": "Vector Joins in a GPU SQL Engine",
+        "link": "http://arxiv.org/abs/2612.06699v1",
+        "abstract": "Vectors are becoming a standard data type in databases. While database engines typically serve vector search as a lookup of one query vector or a small batch, a growing class of workloads require joining two columns of vectors within a query, such as semantic deduplication, entity resolution, and offline recommendation. We call this operation a vector join. It resembles a relational join but is far more compute-intensive due to performing hundreds to thousands of multiply-adds per vector pair. Therefore, this computation pattern suits a GPU better than a CPU. We present a GPU-optimized vector join operator, its exact and approximate variants, and integrate it into Sirius, a GPU-native analytics engine. Vector join can be expressed in SQL and integrated into a query plan mixed with conventional SQL operators. We build vector joins using a new abstraction, the in-GPU vector join kernel, which joins two batches of vectors that fit in GPU memory. Our kernel is implemented using NVIDIA cuVS brute-force search, with two additional optimizations: (1) a fused per-row threshold filter and (2) vector quantization without sacrificing exactness; together they speed up the join kernel by 7.2-9.7x. Built on top of the join kernel, the Sirius exact join is 10-91x and 400-7,400x faster than Faiss and DuckDB on the CPU, respectively; the Sirius partition-based approximate join is 3.0-18x faster than an index join over a GPU vector index (IVF-SQ) and 102-178x faster than DuckDB's HNSW index join on the CPU (index build time included). On complex SQL queries with integrated vector joins, Sirius is 48-2,600x faster than DuckDB and 4.2-87x faster than MaxVec.",
+        "authors": [
+            "Dinh Huu Duc Nguyen",
+            "Yayen Lin",
+            "Corey Nolet",
+            "Xiangyao Yu"
+        ],
+        "categories": [
+            "cs.DB",
+            "cs.DC"
+        ],
+        "id": "http://arxiv.org/abs/2612.06699v1",
+        "submit_date": "2026-12-04",
+        "relevant": true,
+        "tags": [
+            "recommendation",
+            "quantization"
+        ],
+        "tldr": "Addresses efficient vector joins in GPU SQL engines for workloads like offline recommendation. Introduces a GPU-optimized operator with fused threshold filtering and lossless vector quantization. Achieves up to 9.7x kernel speedup and 48-2600x faster query execution than DuckDB.",
+        "indexed_date": "2026-12-07"
+    },
+    "http://arxiv.org/abs/2612.06664v1": {
+        "title": "The Rank-Provenance Gap: Silent Remapping and Its Cost in Distributed LLM Training",
+        "link": "http://arxiv.org/abs/2612.06664v1",
+        "abstract": "Topology-aware placement assumes that each worker receives the rank the operator intended. In practice the final rank comes from whichever layer of the launch stack assigns it last, and that layer can replace an explicit placement while the launch still succeeds. This technical report is a measurement study of that rank-provenance gap. It combines a source audit of 16 rank-producing launch paths, controlled launches, and fixed-allocation timing on two accelerator platforms; it reports no new placement algorithm. On a four-node A800 allocation, the PyTorch 2.11 torchrun c10d backend replaced all four explicitly requested node ranks with their positions in a name-sorted participant list and exited normally, with no diagnostic; the documentation ties the option to the static backend, which delivered the ranks unchanged, and later releases warn. In an Ascend 910C post-training stack, the verl Ray controller numbered workers by sorting host IP addresses as text. On a 128-die, two-chassis allocation with the node set and weight-refit configuration fixed, a chassis-contiguous order reduced steady-state step time from 178.65 to 156.70 seconds (12.3%) relative to this historical default. A uniform order with the same number of chassis crossings as the default was 17.46 seconds per step faster than the default, so the crossing count alone does not determine the cost. On three further chassis pairs, fully interleaving the ranks lowered large-message AllGather bandwidth from 97.9-100.5 to 47.5-54.8 GB/s. Within one chassis, tested reorderings changed actor-update time by less than 2%, and differences between selected A800/InfiniBand orders were comparable to repeat variation. A startup check that compares the delivered worker map with a declared host manifest lets operators find such a mismatch before attributing a slowdown to the network or changing the placement.",
+        "authors": [
+            "Weicheng Xue"
+        ],
+        "categories": [
+            "cs.DC"
+        ],
+        "id": "http://arxiv.org/abs/2612.06664v1",
+        "submit_date": "2026-12-04",
+        "relevant": true,
+        "tags": [
+            "training",
+            "networking"
+        ],
+        "tldr": "Investigates silent rank remapping during distributed LLM training launch and its performance costs. Measures communication impacts via controlled experiments on accelerator platforms, showing 12.3% step time reduction with chassis-contiguous ordering in a 128-die setup.",
+        "indexed_date": "2026-12-07"
+    },
+    "http://arxiv.org/abs/2612.06640v1": {
+        "title": "Differentiation-Fourier Duality:Frequency-Resident Training for Fourier Neural Operators",
+        "link": "http://arxiv.org/abs/2612.06640v1",
+        "abstract": "Fourier neural operators (FNOs) are a standard tool for learning surrogates of partial differential equations, yet training them is limited by GPU memory and memory bandwidth rather than arithmetic. Every spectral layer moves several full-resolution tensors through high-bandwidth memory (HBM), and automatic differentiation keeps full-resolution activations of every layer until the backward pass. We observe that the gradient of a truncated spectral layer is itself a truncated spectral computation: the adjoint of the truncated real DFT is the truncated inverse DFT and vice versa, up to a diagonal Hermitian weight on the retained modes. The backward pass can therefore stay in the truncated spectrum and leave it only inside tiles held in on-chip memory. We build DFD on this observation: fused GPU kernels in which the truncated transforms are FP16 matrix products on Tensor Cores, the forward and backward passes share the same tiled transforms, only truncated spectra and layer inputs are stored, and spatial pre-activations are recomputed tile by tile on chip. On the nine 2D datasets of The Well, on A100 and H200 GPUs, DFD is 2.4-3.5x faster than the neuraloperator library. Frequency residency and the fused adjoint backward make the Fourier layers 1.54-1.58x faster than the same transforms under automatic differentiation and cut the memory they keep for the backward pass from 7.1 to 4.2 activation sizes. On four stacked Fourier layers at $1024^2$, a DFD training step is 16x faster with 22x less memory than FP32 PyTorch; fusion accounts for 2.5x of the time and 6x of the memory. With head-only checkpointing, DFD trains the full model 2.3-3.3x faster than neuraloperator in FP32 with 3.5-3.8x less memory, and fits 3.4-3.8x larger batches. On 2D Navier-Stokes, DFD matches the final test error of FP32 training to within 0.2% on three seeds and reaches it 3.7x sooner in wall-clock time.",
+        "authors": [
+            "Xinyang Wen"
+        ],
+        "categories": [
+            "cs.LG",
+            "cs.DC",
+            "cs.PF"
+        ],
+        "id": "http://arxiv.org/abs/2612.06640v1",
+        "submit_date": "2026-12-03",
+        "relevant": false,
+        "indexed_date": "2026-12-07"
+    },
+    "http://arxiv.org/abs/2612.06435v1": {
+        "title": "Exploiting Learned Routing Patterns for Efficient Mixture-of-Experts Inference",
+        "link": "http://arxiv.org/abs/2612.06435v1",
+        "abstract": "Mixture-of-Experts (MoE) models activate only a few experts per token, but their learned routers send far more tokens to some experts than to others. Under expert parallelism, GPUs that host popular experts become stragglers, and tokens routed to remote experts must cross the interconnect. Replicating hot experts addresses both problems at the cost of memory, yet when replication pays off is not well understood. We present ExpertScaler, a simple runtime policy that tracks per-layer expert load with an exponentially weighted moving average, replicates persistently hot experts within a memory budget, and dispatches tokens to local replicas, without changing the model or its routing decisions. We study it in two regimes, obtaining routing by applying each layer's router to token embeddings. Within one NVSwitch node, Mixtral-8x7B is mildly skewed, and the full policy removes at most 4.9% of cross-GPU dispatches. Across two 8xH100 nodes, with replicas selected from profiling batches and then held fixed, replication removes 48-72% of DeepSeek-V3's cross-node transfers on real text and speeds up a stack of 10 routed-expert layers by up to 1.16x over GPUDirect-TCPXO and 1.89x over TCP. The replicas cost about 10-11 GB per GPU and repay their copy cost within 85-187 batches.",
+        "authors": [
+            "Deepak Kumar",
+            "Divakar Kumar Yadav",
+            "Tian Zhao"
+        ],
+        "categories": [
+            "cs.AI",
+            "cs.DC",
+            "cs.LG"
+        ],
+        "id": "http://arxiv.org/abs/2612.06435v1",
+        "submit_date": "2026-12-03",
+        "relevant": true,
+        "tags": [
+            "MoE",
+            "serving",
+            "scaling"
+        ],
+        "tldr": "Addresses inefficiency in MoE inference from skewed expert routing. ExpertScaler tracks expert load, replicates hot experts within a memory budget, and dispatches tokens locally, reducing cross-node transfers by 48-72% and accelerating layers by up to 1.89x over TCP.",
+        "indexed_date": "2026-12-07"
+    },
+    "http://arxiv.org/abs/2612.06404v1": {
+        "title": "Classical Local Algorithms Beat QAOA on the Ring of Disagrees",
+        "link": "http://arxiv.org/abs/2612.06404v1",
+        "abstract": "The ring of disagrees, or MaxCut on a cycle, is a minimal setting for studying optimisation with limited local information. The optimal expected cut fraction of the quantum approximate optimisation algorithm (QAOA) at level $p$ was recently shown to be $(2p+1)/(2p+2)$ on cycles of length $n\\ge2p+2$. Can a classical local algorithm, in which every vertex applies the same rule to independent random seeds within radius $p$, exceed this value? For independent uniform seeds in $[-1,1]$, we prove that the answer is no if the rule is spin-flip odd, meaning that its output reverses almost surely when all input seeds are negated. The optimum among such rules is exactly the QAOA value, attained both by a cosine-weighted linear rule and by a nonlinear rule using the seed of largest magnitude. Relaxing oddness permits better cuts at every radius. At radius one, a four-symbol rule achieves $97/128>3/4$. For every $p\\ge2$, a translation-equivariant, reflection-invariant rule based on the positions of the three largest seeds cuts a larger expected fraction of edges than QAOA, by $Θ(p^{-2})$ as $p$ grows. Consulting further ranks of the window raises the expected cut fraction for $p\\ge3$, and a correction based on the signs of the seeds adds a further $1/(4^p((p+1)!)^2)$ for every $p\\ge2$. These rules are explicit and require no parameter optimisation. Moreover, a finite-label version of the top-three rule beats QAOA using $O(\\log p)$ independent fair bits per vertex. A universal upper bound of $(2p+2)/(2p+3)$ places the top-three rule within $O(p^{-4})$ of the optimum over all measurable local rules in this model. Consequently, this optimum exceeds the level-$p$ QAOA value by $1/(4p^2)-5/(8p^3)+O(p^{-4})$ as $p\\to\\infty$.",
+        "authors": [
+            "V Vijendran",
+            "Dax Enshan Koh",
+            "Syed M Assad"
+        ],
+        "categories": [
+            "quant-ph",
+            "cs.DC",
+            "cs.DS",
+            "math.CO"
+        ],
+        "id": "http://arxiv.org/abs/2612.06404v1",
+        "submit_date": "2026-12-03",
+        "relevant": false,
+        "indexed_date": "2026-12-07"
+    },
+    "http://arxiv.org/abs/2612.07017v1": {
+        "title": "Implementing AUTOSAR OS Schedule Tables in an OSEK-Compatible Real-Time Operating System",
+        "link": "http://arxiv.org/abs/2612.07017v1",
+        "abstract": "OSEK/VDX OS, the operating system standard used in many automotive control units, is event-triggered. Tasks run when other tasks, interrupt routines or alarms activate them. Periodic and time-triggered task sequences have to be built from alarms and counters, which becomes hard to follow as the number of alarms grows. AUTOSAR OS keeps the OSEK programming model and adds Schedule Tables: statically configured timetables that activate tasks and set events at fixed offsets on a counter, and that can be synchronised to a global time base. The goal of this report is to show how Schedule Tables bring time-triggered activation into an event-triggered OSEK kernel, and what an implementation has to take care of. The report describes the semantics of AUTOSAR OS Schedule Tables and their integration into DOSEK, an OSEK-compatible real-time operating system developed for teaching at Hochschule Esslingen, University of Applied Sciences. The implementation adds Schedule Tables and the AUTOSAR counter interface to the event-triggered kernel while keeping its priority-based scheduling. It also introduces a static configuration scheme and an AUTOSAR-conformant file structure. Test applications on a Freescale HCS12 microcontroller showed the expected behaviour for starting, stopping and chaining tables. The work was carried out in 2010 as a bachelor thesis and is presented here in condensed form, with a short retrospective.",
+        "authors": [
+            "Apostolos Georgiadis"
+        ],
+        "categories": [
+            "cs.OS",
+            "cs.SE"
+        ],
+        "id": "http://arxiv.org/abs/2612.07017v1",
+        "submit_date": "2026-12-04",
+        "relevant": false,
+        "indexed_date": "2026-12-07"
     }
 }
