@@ -3,8 +3,8 @@
 
 # Daily Arxiv Papers (LMSys)
 
-![Static Badge](https://img.shields.io/badge/total_papers-3915-blue?logo=gitbook)
-![Static Badge](https://img.shields.io/badge/update-2026.12.09-red?logo=fireship)
+![Static Badge](https://img.shields.io/badge/total_papers-3949-blue?logo=gitbook)
+![Static Badge](https://img.shields.io/badge/update-2026.12.10-red?logo=fireship)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.DC-green)](https://arxiv.org/list/cs.DC/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.OS-green)](https://arxiv.org/list/cs.OS/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.LG-green)](https://arxiv.org/list/cs.LG/recent)
@@ -24,6 +24,76 @@
 **🔖TAGS**:`serving` `training` `offline` `thinking` `RL` `MoE` `RAG` `video` `multi-modal` `sparse` `quantization` `offloading` `hardware` `storage` `kernel` `diffusion` `agentic` `edge` `networking`
 
 ---
+### 2026-12-10
+* `serving` `LoRA` `scaling` [MixLoop: Mixed-Depth Serving of Looped Language Models via Model-System Co-Design](http://arxiv.org/abs/2612.15467v1)
+  > **TL;DR**: Presents MixLoop, a co-designed model and system for mixed-depth serving of looped LMs. Uses depth-specific low-rank adapters with loop-level scheduling and depth-aware memory management. Achieves 2.36x higher throughput than prior systems with lower latency for requests with heterogeneous compute budgets.
+* `training` `MoE` `scaling` [DModel: Scheduling Communication-Computation Overlap for Hybrid-Parallel Foundation Model Training](http://arxiv.org/abs/2612.15224v1)
+  > **TL;DR**: DModel addresses communication stalls and SM contention in hybrid-parallel foundation model training. It jointly schedules communication and memory transfers via prefetched all-gather, reduce-scatter, and pipelined parallelism in a unified memory pool. Achieves 97.7% weak scaling efficiency and 2.64x higher throughput vs Megatron-LM on 1,024 GPUs.
+* `training` `MoE` `video` [Dynamic-USP: Breaking the EP-Aware Compute-Memory-Communication Impossibility in Variable-Length Multimodal DiT Training](http://arxiv.org/abs/2612.15211v1)
+  > **TL;DR**: Addresses the compute-memory-communication trade-off in variable-length multimodal DiT training. Proposes Dynamic-USP, a three-stage scheduler optimizing 2D USP buckets, topology packing, and EP group synchronization. Reduces step time by 37% versus static baselines at Load 1x and recovers 89.9% of memory violations.
+* `serving` `disaggregation` `MoE` [UnifiedKV: Cross-Phase KV Pooling for Disaggregated Sparse LLM Serving](http://arxiv.org/abs/2612.15197v1)
+  > **TL;DR**: Addresses KV cache memory saturation in disaggregated LLM serving via cross-phase pooling. UnifiedKV co-locates prefill-decode GPUs, employs block management and dual caching. Achieves 1.77× higher goodput than vLLM and 5.30× lower latency than HiSparse under strict SLOs.
+* `offloading` `MoE` `serving` [Expert Tiering on Unified Memory: Running a 188 GB Mixture-of-Experts Model on a 128 GB GPU Workstation](http://arxiv.org/abs/2612.15161v1)
+  > **TL;DR**: Optimizes large MoE model inference on memory-constrained GPUs via SSD offloading with predictive tiering. Achieves 30.0 tokens/s, exceeding baselines by 2.6× and reducing memory footprint by 4 GiB.
+* `serving` `storage` `networking` [Poppins: Why Move So Many Bytes? Accelerating Serverless LLM Cold Starts with Lossless Compressio](http://arxiv.org/abs/2612.15109v1)
+  > **TL;DR**: Proposes Poppins to accelerate cold starts in serverless LLM serving via lossless compression and a multi-tier pipeline keeping weights compressed until GPU decompression. Achieves 1.59× average (up to 42.7× over vLLM) cold start acceleration.
+* `training` `LoRA` [Multi-LoRA Training: Synchronization Is All Devices Don't Need](http://arxiv.org/abs/2612.15016v1)
+  > **TL;DR**: Addresses synchronization overhead in concurrent multi-LoRA training. Proposes MintZero, an asynchronous system eliminating collective communication via independent GPU processing and host-based optimizer updates. Achieves up to 5.58x higher throughput than FSDP2 when samples are fewer than GPUs.
+* `MoE` `storage` `serving` [SmartNIC-Accelerated Object Access for Distributed NVMe Storage](http://arxiv.org/abs/2612.14951v1)
+  > **TL;DR**: Proposes CONVA, a SmartNIC-based system for direct object access in distributed NVMe storage without host CPU. It offloads object management and NVMe processing to enable faster data movement. For MoE inference, CONVA reduces inference time by up to 26%.
+* `serving` `disaggregation` [Two Birds, One Pass: Unified Prefill and Decode Routing for PD-Disaggregated LLM Serving](http://arxiv.org/abs/2612.14893v1)
+  > **TL;DR**: Addresses efficient routing in prefill-decode disaggregated LLM serving via Prism, a unified framework deriving routing signals from one prefill pass. Combines semantic prefill routing and length-aware decode scheduling. Reduces end-to-end P99 latency by up to 95.7% under high load.
+* `MoE` `offloading` `serving` [Ferry: Coordinated Expert Movement in Lossless Batched MoE Offloading](http://arxiv.org/abs/2612.14885v1)
+  > **TL;DR**: Addresses performance bottlenecks in batched offloading for mixture-of-experts inference. Ferry employs coordinated expert movement with predictive caching, window-aware prefetching, and lossless compressed transfers. Achieves 1.18-2.95x higher decode throughput compared to baselines like vLLM.
+* `agentic` `video` `serving` [Pylon: Exploiting Video Codec Structure for Efficient Agentic Video Analytics](http://arxiv.org/abs/2612.14823v1)
+  > **TL;DR**: Addresses redundant computation in serving concurrent agentic video queries. Exploits video codec structure (keyframes and deltas) for computation sharing and on-demand state recovery. Achieves 1.9x end-to-end query speedup over baselines.
+* `RL` `offloading` [Clasp: Communication-Layer Address-Stable Pooling for Colocated RL Post-Training](http://arxiv.org/abs/2612.14743v1)
+  > **TL;DR**: Addresses memory bloat from idle communication buffers in colocated RL post-training. Introduces Clasp, a virtualization framework offloading buffers during phase transitions while preserving addresses and keys for low-overhead restoration. Reclaims 95% of idle buffers and improves end-to-end throughput by up to 2.49×.
+* `kernel` [WattDelta: Power-Aware Speedup Prediction for GPU Kernels and Schedules](http://arxiv.org/abs/2612.14635v1)
+  > **TL;DR**: WattDelta addresses inaccuracies in kernel timing under shared GPU power constraints by modeling power and runtime curves. It predicts interactions between kernels and schedules without full execution, achieving median prediction errors as low as 0.4% for held-out schedules.
+* `training` `quantization` `hardware` [Armint: Efficient INT8 Transformer Training on LineShine's Many-Core Armv9 CPUs](http://arxiv.org/abs/2612.14517v1)
+  > **TL;DR**: Addresses inefficient INT8 Transformer training on Arm CPUs. Designs a system fusing SME matrix ops with blockwise dequantization, dynamic tensor placement, and pipelined gradient sync. Achieves 4.37–5.17× single-die training speedup over FP32 while matching accuracy.
+* `serving` `offloading` `sparse` [XPool: A Zero-Redundancy, Near-Zero-Overhead Multi-Tier KV Pool for Sparse-Attention LLM Serving](http://arxiv.org/abs/2612.05921v2)
+  > **TL;DR**: Addresses redundancy and overhead in KV offloading for sparse-attention serving. Proposes XPool, a multi-tier KV pool with token-level manager and pause-gated PCIe transfers. Achieves 3.44x batch size and 62.6% higher throughput over GPU-only serving.
+* `serving` [ShadowSched: Optimizing LLM Scheduling Continually with In-Production Shadow Simulation](http://arxiv.org/abs/2612.14428v1)
+  > **TL;DR**: Autotunes per-cluster scheduling policies for production LLM serving via shadow simulation and offline search. Deployed policies reduce mean latency by 13% and P90 latency by 27% compared to human-tuned ones.
+* `serving` `offloading` `kernel` [Rhapsody: Efficient LLM Decoding at Scale via GPU-CSD Orchestration](http://arxiv.org/abs/2612.14422v1)
+  > **TL;DR**: Efficient large-context LLM decoding via GPU-CSD orchestration: executes compute-intensive indexer on GPUs and storage-intensive attention on CSDs with KV caching, placement, and pipelining. Achieves 5.8x and 23x throughput over GPU-only and CSD-only baselines at million-token scales.
+* `serving` `kernel` `MoE` [TimelyRT: Compiling LLM Serving Engines with Explicit Time](http://arxiv.org/abs/2612.14413v1)
+  > **TL;DR**: Addresses inefficiencies in LLM serving engines from scheduler-runner splits and partial kernel optimizations. Introduces TimelyRT, a compiler using explicit time to co-generate a unified host runtime and fused kernels for memory and batch schedule optimization. Achieves 1.85x higher throughput and 7.6x lower p95 latency than vLLM and SGLang.
+* `serving` `kernel` `sparse` [StateCake: Compiling Versioned Recurrent State for Branched LLM Inference](http://arxiv.org/abs/2612.14411v1)
+  > **TL;DR**: Addresses high GPU memory from copying recurrent state at each branch during branched LLM inference. Proposes StateCake, a compiler/runtime organizing state versions in a tree with sparse/dense update methods and custom GPU kernels. Achieves up to 152x less peak memory in beam search with SDM.
+* `serving` `agentic` `scaling` [CARTA: Coordinating Session Admission, Context Compaction, and Cache Eviction for Memory-Constrained LLM Agent Serving](http://arxiv.org/abs/2612.14381v1)
+  > **TL;DR**: Addresses throughput collapse in LLM agent serving from inefficient cache management and context inflation. Introduces CARTA, a system coordinating session admission, context compaction, and cache eviction using anticipated reductions. Achieves 14-32% higher throughput and 36% fewer context tokens with minimal resolution drop.
+* `serving` `agentic` `offloading` [Tandem: Keeping Every Agent Program Fast with Program-Aware KV Reuse](http://arxiv.org/abs/2612.14344v1)
+  > **TL;DR**: Addresses high-latency issues in agent programs with differentiated service classes. Introduces Tandem, which coordinates routing, scheduling, and a shared write-back CPU KV cache pool for memory management and reuse. Reduces max program completion time by 1.8-4.9×, increases program completions by 3-65% at high load.
+* `edge` `serving` `thinking` [NETSTOP: Network-Aware Test-Time Scaling for LLM Reasoning at the Edge](http://arxiv.org/abs/2612.14117v1)
+  > **TL;DR**: Proposes NETSTOP, a network-aware framework for edge-based LLM reasoning that dynamically decides per token to continue locally, answer, or escalate to a frontier model. Uses information velocity and bandwidth-adaptive thresholds to optimize decisions. Reduces SLA violations from 88% to 20% while escalating only 58% of queries to match frontier model accuracy within 5 p.p.
+* `serving` `offloading` [KVBytePack: Diagnosing Byte-Level Prompt-Cache Breaks and Modeling Byte-Exact KV-Cache Compression](http://arxiv.org/abs/2612.14019v1)
+  > **TL;DR**: Addresses byte-level serialization breaks in multi-turn LLM inference that drop prompt-cache hit rates. Proposes KVBytePack for diagnosis and deterministic fixes, plus KVZ1 for KV-cache compression. Increases hit rates from 0%–66.14% to 75.81%–86.88% and achieves up to 1.71× KV-tensor compression.
+* `serving` `quantization` [BitExact LLM: Cross-Hardware Bit-Identical BF16 Inference with Cryptographic Execution Receipts](http://arxiv.org/abs/2612.14014v1)
+  > **TL;DR**: Ensures bit-identical BFloat16 inference across hardware via decomposition into integer limbs and fixed-point execution. Emits compact cryptographic proofs for verification. Achieves 0-bit logit divergence and reduces FP32 logit error by 137×-5015× versus standard BF16.
+* `serving` `networking` [Understanding the Effectiveness and Limitations of Resource-Aware Routing in LLM Serving](http://arxiv.org/abs/2612.13943v1)
+  > **TL;DR**: Examines effectiveness of resource-aware routing in distributed LLM serving under resource pressure. Introduces PressureCache, integrating resource pressure, KV-cache locality, and load. Shows resource pressure changes 16.7%-30.0% of routing decisions but rarely meets latency improvement, with up to 12.5% P95 latency deviation.
+* `serving` `edge` `scaling` [ELIAS: Efficient LLM Inference via Adaptive Speculative Decoding in the Collaborative Edge-Cloud Continuum](http://arxiv.org/abs/2612.13901v1)
+  > **TL;DR**: Addresses efficient LLM inference via adaptive speculative decoding in collaborative edge-cloud environments. ELIAS optimizes draft model configurations and dynamically tunes speculative decoding lengths using workload-aware adaptation with theoretical guarantees. Achieves up to 1.48x throughput improvement over baselines.
+* `serving` `offloading` `MoE` [Async Attention](http://arxiv.org/abs/2612.13771v1)
+  > **TL;DR**: Proposes async attention to remove attention from the critical path of LLM decoding by allowing delayed outputs, enabling parallelism and CPU offloading. Achieves 1.9-124x attention decode latency reduction with 0.3% accuracy drop.
+* `agentic` `scaling` `networking` [Life in the Fast Lane: Scaling Agent Sandboxes with Cross-Node Fan-Out](http://arxiv.org/abs/2612.14394v1)
+  > **TL;DR**: Addresses scaling limitations of agent sandboxes via distributed file systems. Proposes Yucca, a CXL-based memory management system for microVM sandboxes enabling direct cross-node fan-out. Achieves remote forks in 40-90 ms, up to 243.9x faster than DFS alternatives.
+* `serving` `RAG` [CARTA: Coordinating Session Admission, Context Compaction, and Cache Eviction for Memory-Constrained LLM Agent Serving](http://arxiv.org/abs/2612.14381v1)
+  > **TL;DR**: Mitigates GPU memory constraints in concurrent LLM agent serving through predictive context compaction planning and dynamic admission control. CARTA selectively masks older tool results to reduce KV cache footprints, achieving 14-32% throughput gain and 36% context token reduction with minimal accuracy drop.
+* `serving` `agentic` `offloading` [Tandem: Keeping Every Agent Program Fast with Program-Aware KV Reuse](http://arxiv.org/abs/2612.14344v1)
+  > **TL;DR**: Addresses high program completion latency for LLM agents under concurrency. Proposes Tandem, a system coordinating routing, scheduling, and program-aware KV cache offloading to a shared CPU pool. Reduces max program completion time by factors of 1.8-4.9× and oldest program age by 1.7-7.7×.
+* `agentic` [TMerge: Serializable Execution for Concurrent AI Agents at Parallel Speed](http://arxiv.org/abs/2612.14219v1)
+  > **TL;DR**: Addresses consistency and efficiency in concurrent AI agent execution by forking virtual workspaces. TMerge uses validated replay to reuse unchanged model calls and redo tool calls, achieving 32% speedup vs. serial execution and up to 61% improvement over competitors with serial-like correctness.
+* `serving` `quantization` [Unifying Mixed-Precision KV Cache Policies for LLM Serving with Allotrope](http://arxiv.org/abs/2612.14202v1)
+  > **TL;DR**: Proposes Allotrope, a unified system layer to support mixed-precision KV cache policies on production LLM engines without per-policy re-engineering. Features format abstraction, unified slab storage, and composable attention backend. Achieves up to 3.81× higher throughput versus FP8 baselines while preserving accuracy.
+* `serving` `networking` [Understanding the Effectiveness and Limitations of Resource-Aware Routing in LLM Serving](http://arxiv.org/abs/2612.13943v1)
+  > **TL;DR**: Examines how external resource pressure affects routing in distributed LLM serving. Develops PressureCache to integrate resource pressure, KV-cache locality, and inference load for analysis. Finds within-seed P95 latency relative standard deviations up to 12.5% for Mistral-7B.
+* `agentic` `serving` `scaling` [Uvac: Resource-Curve-Driven Predictive Scheduler for Agentic AI Sandboxes](http://arxiv.org/abs/2612.13915v1)
+  > **TL;DR**: Optimizes packing of agent AI sandboxes with variable memory usage. Uvac predicts task memory curves, dynamically adjusts reservations, reclaims memory, and manages CPU to avoid OOM. Delivers 43% higher throughput under SLOs vs baselines.
+
 ### 2026-12-09
 * `serving` `networking` [Streaming Speech Generation over CXL Shared Memory](http://arxiv.org/abs/2612.13683v1)
   > **TL;DR**: Addresses the overhead of transferring intermediate data in streaming speech pipelines. Proposes OmniCXL, a CXL shared-memory transport with variable-sized buffers and producer/consumer counters. Replacing RDMA, it reduces mean time to first audio by 37.6% and increases requests per second by 98.8%.
