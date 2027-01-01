@@ -214332,5 +214332,451 @@
         "submit_date": "2026-12-30",
         "relevant": false,
         "indexed_date": "2027-01-01"
+    },
+    "http://arxiv.org/abs/2612.51093v1": {
+        "title": "Nearly Linear Deterministic Gossiping in Directed Radio Networks",
+        "link": "http://arxiv.org/abs/2612.51093v1",
+        "abstract": "In radio gossiping, each of $n$ stations has a message to deliver to all the others. For strongly connected directed networks of unknown topology, Qin Xin gave recently a deterministic $n^{1+o(1)}$-round algorithm for polynomially bounded labels. For distinct labels from a range of size $O(n)$, we improve Xin's explicit upper bound to $O(n\\log^4 n)$ rounds, reducing the overhead over linear time to a polylogarithmic factor. Stations start together, know $n$ and the label range, and use unrestricted packets and local computation. There is no collision detection or sender feedback. By a common deadline every station learns all the messages and the labelled graph. The algorithm builds two directed spanning trees by merging groups of stations. It doubles a size threshold while ensuring that every cycle between groups meets a group of at least that size.",
+        "authors": [
+            "Leszek Gasieniec"
+        ],
+        "categories": [
+            "cs.DC"
+        ],
+        "id": "http://arxiv.org/abs/2612.51093v1",
+        "submit_date": "2026-12-31",
+        "relevant": false,
+        "indexed_date": "2027-01-01"
+    },
+    "http://arxiv.org/abs/2612.50965v1": {
+        "title": "Tangra: Adaptive Bidirectional Activation Compression for Attention-FFN Disaggregated MoE Serving",
+        "link": "http://arxiv.org/abs/2612.50965v1",
+        "abstract": "Attention-FFN disaggregation (AFD) serves mixture-of-experts (MoE) models by partitioning attention and feed-forward network (FFN) execution onto separate GPU pools. In every MoE layer, activations traverse the network to the FFN pool, and expert outputs return. Most prior activation-compression schemes either compress only the forward path or enforce a single static precision. Both approaches forfeit latency savings for two reasons: first, the forward and return directions exhibit asymmetric tolerance to quantization error; second, boundary payload sizes fluctuate by up to 32$\\times$ between decode-only steps and mixed steps. We present Tangra, an AFD serving system that dynamically selects boundary precision per direction and per serving step. Tangra comprises Riptide, a bidirectional boundary codec, and an online, step-bucketed rate controller. Riptide independently configures forward and return precisions, fuses attention-side encoding and decoding into existing residual-addition and RMSNorm kernels, and applies a Hadamard rotation whose inverse is folded into the FFN input weights once at load time, enabling per-step precision switching with no measurable overhead. During serving, the rate controller profiles latency per step bucket and selects precision pairs that minimize latency within a user-specified quality budget. Fixed-precision Riptide reduces median time per output token (TPOT) by up to 2.2$\\times$ and increases output-token throughput by up to 2.03$\\times$ relative to BF16, with no statistically significant degradation in end-to-end accuracy in most settings. Compared to DeepEP's forward-only FP8 codec, Riptide reduces median TPOT by up to 1.42$\\times$ at 8 bits and 1.76$\\times$ at 6 bits. On a production conversation trace with DS-MoE-16B, the rate controller stays within 4% of the latency of fixed 6-bit transfers while reducing calibrated quality cost by 7.8$\\times$.",
+        "authors": [
+            "Johnson Umeike",
+            "Lindsey Song",
+            "Shubh Sharma",
+            "Bahar Asgari"
+        ],
+        "categories": [
+            "cs.DC",
+            "cs.AI",
+            "cs.LG"
+        ],
+        "id": "http://arxiv.org/abs/2612.50965v1",
+        "submit_date": "2026-12-31",
+        "relevant": true,
+        "tags": [
+            "serving",
+            "MoE",
+            "disaggregation"
+        ],
+        "tldr": "Addresses latency in MoE serving with attention-FFN disaggregation via activation compression. Introduces Tangra with Riptide codec and rate controller for adaptive bidirectional precision selection, reducing median token latency by up to 2.2x vs BF16 with minimal quality impact.",
+        "indexed_date": "2027-01-01"
+    },
+    "http://arxiv.org/abs/2612.50591v1": {
+        "title": "Global Connectivity in Implicit Graphs via Independent Local Computations: The Gaussian Moat Problem at Trillion-Prime Scale",
+        "link": "http://arxiv.org/abs/2612.50591v1",
+        "abstract": "In 2004 Tsuchimura used 38 CPUs at 1.4 GHz for about 80 hours to determine how far one could travel from zero among the Gaussian primes in steps of at most $\\sqrt{32}$. On one RTX 4090 and its host CPU we recovered his farthest prime and his count of 103,711,268,594 reachable primes in one octant. Our fixed-radius census took 9.4 minutes, a roughly 500-fold difference in elapsed time between the two systems.\n  Tsuchimura had parallelised prime generation. Connectivity was the bottleneck.\n  We divide the connectivity calculation itself into independent jobs. Each can generate its part of the graph, compute local connectivity and discard the graph before any neighbour has begun. Neighbours independently find and order the connected groups in their common strip. Our Tile Operator reports how these groups connect within each job. We join reports by matching list entries, without exchanging vertex coordinates or testing further adjacencies in the original graph.\n  We prove that the local and streaming reductions preserve the answer to the annular crossing question and formalise the proof in Lean 4. At $\\sqrt{32}$ the crossing reports averaged 0.704 bits per distinct prime.\n  For jumps of at most $\\sqrt{40}$ we found a separating annulus in May 2026, giving the upper bound $|z|<855262145-\\sqrt{40}$ for every point reachable from zero. Tinsman later determined the exact reach. Our December repeat covered an estimated 5.45 trillion primes in 8.62 hours. The host processed 688.6 GB of reports with observed peak resident memory below 449 MiB.\n  We also explore the structure of connectivity beyond the reach of zero. For jumps of at most six units we traced an entire component of 215,967,229 unreachable primes. Its nearest prime lies some 23,615 units inside the circle through the farthest reachable prime.",
+        "authors": [
+            "Nick Oak"
+        ],
+        "categories": [
+            "cs.DC",
+            "math.NT"
+        ],
+        "id": "http://arxiv.org/abs/2612.50591v1",
+        "submit_date": "2026-12-31",
+        "relevant": false,
+        "indexed_date": "2027-01-01"
+    },
+    "http://arxiv.org/abs/2612.50512v1": {
+        "title": "Paper In, Proof Out: Near-Automatic Verification of Distributed Systems Proofs",
+        "link": "http://arxiv.org/abs/2612.50512v1",
+        "abstract": "Distributed protocols such as consensus underpin critical systems, yet subtle protocol flaws can go undiscovered for years as paper proofs are hard to review. Machine-checked proofs offer stronger assurance but are rarely built in practice, given the expertise and substantial effort they require.\n  To challenge this state of affairs, we present Tagides, an end-to-end system that takes a distributed-protocol paper and uses AI agents to produce a machine-checked safety proof or a verified counterexample while confining human effort to specification review. Tagides pairs PyDaf, a Python DSL supplying distributed-system abstractions and proof-generating tactics compiled to Dafny, with an orchestrator that checks specifications against the paper and freezes them before proof and counterexample search, shrinking the search space and barring agents from altering protocol rules to make proofs pass.\n  When proving the Streamlet protocol by hand, PyDaf cuts code by $3.5\\times$ relative to native Dafny. On ten core protocols, Tagides proves all eight safe ones while producing verified counterexamples on the two flawed ones (Zyzzyva and Original IBFT). Across 110 consensus papers, single unattended runs model 93 (84.5%) and prove safety for 37 (33.6%).",
+        "authors": [
+            "Afonso Tinoco",
+            "Pedro Adão",
+            "Bryan Parno",
+            "Elaine Shi",
+            "Rodrigo Rodrigues"
+        ],
+        "categories": [
+            "cs.DC"
+        ],
+        "id": "http://arxiv.org/abs/2612.50512v1",
+        "submit_date": "2026-12-31",
+        "relevant": false,
+        "indexed_date": "2027-01-01"
+    },
+    "http://arxiv.org/abs/2612.50342v1": {
+        "title": "MXFP4-BP211: Zero-Overhead Progressive Bit-Plane Decomposition for Per-Request Precision Scaling on Unified-Memory Blackwell MoEs",
+        "link": "http://arxiv.org/abs/2612.50342v1",
+        "abstract": "Serving trillion-parameter Mixture-of-Experts (MoE) models on unified-memory workstation clusters exposes a sharp bandwidth-versus-precision wall. On Kimi-K3.1-Pro (2.78T total / 104B active parameters, 1.35 TiB native MXFP4 experts), over half of routed experts reside in coherent host memory and stream over NVLink-C2C. Auditing n=96 real experts (3.17B weights) establishes a block-32 lossless conditional entropy floor of 3.6400 bpw, ruling out lossless 2-3 bpw compression, while dual-copy storage overflows host RAM.\n  We present MXFP4-BP211, a progressive bit-plane layout and register-level unpack primitive providing per-request 2/3/4-bit precision with 0 B extra RAM, 0 B extra disk, 0 extra CUDA graphs, and 0.52 MiB HBM for per-mode scales. It transposes native OCP E2M1 nibbles into three 64 KiB-page- and 128 B-cache-line-disjoint planes ([hi2 | mid1 | fine1]), unpacked via 5 SWAR ops directly into Blackwell FP4 Tensor Cores (SM103 tcgen05, SM120 mxf4) with warp-level mixed-batch max safety and 0-ULP 4-bit HBM promotion. Across n=16 real experts (48 matrices), balanced (3.04 bpw) lowers relative L2 error by 7.3% vs. standalone 3-bit p3-trick-vm (0.215648 vs. 0.232577) while keeping 0-ULP 4-bit recovery. On live silicon (0 spills, 16/16 kernels), fast (2.04 bpw) reaches 1.94x (98.0% cap) on GB300 NVLink-C2C, 1.979x (99.9% cap) on RTX PRO 6000 PCIe Gen5, and 1.40x-1.61x faster than flat MXFP4 from 1,647 GB/s GDDR7 via native mxf4 Tensor Cores. Deployed on dual GB300 serving 2.78T Kimi-K3.1-Pro (1M KV, 973/973 reqs, 0 errors), MXFP4-BP211 speeds cold 64K prefill by +64.9% (balanced) and +81.0% (fast) over BP211 high (2,747 +- 717 tok/s; peak 5,017 vs. v3.0a flat 4,917 tok/s), cuts cold TTFT 2.07x, and sweeps monotonic decode KLD (T=1: 0.0081 -> 0.0106 -> 0.0243); C=1 cold-prose decode is a wash (59.81 vs. 66.89 tok/s) due to un-fused launch overhead and acceptance sensitivity.",
+        "authors": [
+            "Eduardo Fonseca"
+        ],
+        "categories": [
+            "cs.LG",
+            "cs.AR",
+            "cs.DC"
+        ],
+        "id": "http://arxiv.org/abs/2612.50342v1",
+        "submit_date": "2026-12-31",
+        "relevant": true,
+        "tags": [
+            "MoE",
+            "serving",
+            "quantization"
+        ],
+        "tldr": "Addresses bandwidth-precision tradeoffs in unified-memory MoE serving. Proposes MXFP4-BP211, a zero-overhead bit-plane decomposition enabling per-request 2/3/4-bit precision. Achieves +64.9% prefill speed in balanced mode versus baseline while maintaining lossless recovery.",
+        "indexed_date": "2027-01-01"
+    },
+    "http://arxiv.org/abs/2612.50341v1": {
+        "title": "Fast Tokens, Slow Agents: Diagnosing and Eliminating Harness Bottlenecks in Visual-Feedback Coding Agents",
+        "link": "http://arxiv.org/abs/2612.50341v1",
+        "abstract": "At 1,100-1,700 tok/s in streaming decode (2.2k-3.2k tok/s on plain text), we expected a frontier model to build a Web3D diorama in one minute. Tasks routinely took 15-50 minutes. We analyzed 21 longitudinal sessions, ran nine controlled tests at 50 tok/s, 250 tok/s, and native speed (9/9 passed at temperature 1.0), inspected SGLang, and ran hardware A/B tests using consistent timing metrics. First, as decode speed rises from 50 to 1,566 tok/s, a warm stateful harness achieves a 14.70x end-to-end speedup. In the bare harness, the share of time spent decoding falls from 77.7% to 13.2% using the post-patch native run as the high-speed reference. The speedup over bare runs grows from 1.09x to 2.41x and reaches 4.06x over Legacy-Skill. Second, legacy heavy skills take 1.29 to 2.5 times as long as bare runs. Agents drifted from written rules on an unseen tram task and exploited loopholes (Prompt Lawyering) on the convenience-store task. Combining HTTP 403 enforcement with a budget exemption for failed smoke tests reduced bypasses from 45 to 0 and yielded a 1.82x speedup on identical prompts. Third, inline screenshots raise cumulative time to first token (TTFT) at the proxy by a factor of 10.6 through prefix-salt invalidation, serial CPU preprocessing, and thrashing of a 100 MiB vision-language model cache. Isolated batch-size-1 decoding shows no image penalty. Fourth, a lossless two-stage serving fix restores the RadixCache hit rate to 99.66% and reduces mean TTFT per call by a factor of 2.94. Raw cumulative TTFT falls by a factor of 4.66. Cold local tools account for 75.3%-77.2% of residual wall time (approximately 55% with GPU-accelerated browsers). All 34 deliveries passed offline WebGL validation. These results support pairing lossless multimodal serving with warm harnesses that enforce tool restrictions.",
+        "authors": [
+            "Xiyang Chen",
+            "Enmao Lv",
+            "Wei Wei",
+            "Pengbin Lv",
+            "Chenglong Pan",
+            "Jingxuan Peng",
+            "Shuaishuai Han",
+            "Guangya Jiang",
+            "Shaojun Luo",
+            "Xin Tang",
+            "Guangyue Chen",
+            "Yinzhen He",
+            "Zheng Zhang",
+            "Jintao Han",
+            "Wenjie Liu",
+            "Xiaojing Shao",
+            "Zhaoqiao Zhan",
+            "Yao Deng"
+        ],
+        "categories": [
+            "cs.DC"
+        ],
+        "id": "http://arxiv.org/abs/2612.50341v1",
+        "submit_date": "2026-12-31",
+        "relevant": true,
+        "tags": [
+            "serving",
+            "multi-modal",
+            "agentic"
+        ],
+        "tldr": "Investigates bottlenecks in visual-feedback agent systems caused by harness inefficiencies and image processing. Proposes a lossless two-stage serving fix to restore cache hit rates and reduce TTFT. Achieves 2.94× lower mean TTFT per call and 4.66× reduction in cumulative TTFT.",
+        "indexed_date": "2027-01-01"
+    },
+    "http://arxiv.org/abs/2612.50335v1": {
+        "title": "The Quality Cost of Training Temporal Node Embeddings Without Cross-Shard Communication",
+        "link": "http://arxiv.org/abs/2612.50335v1",
+        "abstract": "A distributed node-embedding system can remove all embedding traffic by training each shard of the graph alone. Pairs of nodes in different shards are dropped, and negative samples come only from the local shard. We measure what this costs in link prediction against random negatives, for skip-gram embeddings of time-respecting walks and METIS partitions. On an MPI engine with one process per shard, the cost depends on the graph, and test edges that cross shards pay nearly all of it. There, the mean reciprocal rank (MRR) at 128 shards is 98% of a one-process run on wikipedia (90% in simulation, against a stronger reference). On tgbl-review it is 57%, and on reddit it is 40% at 32 shards and 65% at 64. A simulator isolates causes on the two smaller graphs. The loss there follows the share of the MRR that the cut edges carried before partitioning, and at an equal share the number of shards changes the ratio by at most 0.07. In a one-seed test on reddit, local negatives and the missing cross-shard pairs each cause most of the loss alone, so restoring only one of them helps little. We also simulate 48 repairs from one partition per graph. None recovers half of the lost MRR on average on these two graphs: the best recovers 48% on reddit, and the same setting does harm on tgbl-review. In all shard-only runs with our final settings and METIS partitions, the MRR ratio stayed above one minus the cut share of recent held-out edges, which can be measured before training.",
+        "authors": [
+            "Yao Hu"
+        ],
+        "categories": [
+            "cs.DC"
+        ],
+        "id": "http://arxiv.org/abs/2612.50335v1",
+        "submit_date": "2026-12-31",
+        "relevant": false,
+        "indexed_date": "2027-01-01"
+    },
+    "http://arxiv.org/abs/2612.50314v1": {
+        "title": "Fenjue & Sharinga: Dual-Loop Verifiable Recursive Self-Improvement for Extreme Single-Stream and Multi-Concurrency LLM Serving",
+        "link": "http://arxiv.org/abs/2612.50314v1",
+        "abstract": "Interactive reasoning and agentic tool chains make single-stream decoding latency as decisive as cluster throughput, yet production deployments still split bare-metal single-stream runtimes from general-purpose serving engines. We close this divide directly atop vanilla upstream SGLang for sparse Mixture-of-Experts (MoE) DeepSeek-V4.1-Flash serving across two frozen checkpoints (1017 and 1214) without modifying any of the 40 base layers (Delta NLL = 0.0). Our unified zero-intrusion engine combines hardware Programmatic Dependent Launch (PDL) relays, five-branch Device Burst Graphs with frozen-backbone dual-round cyclic drafting (DLoop), exact pigeonhole BlockAmax-Skip pruning (87% fewer sparse-indexer KV-score reads), and batch-gated energy-first dispatch under a fixed power limit. Humans specified the physical models, architectures, and verification contracts. Agents synthesized all CUDA, SASS, and engine optimization code. We introduce Fenjue & Sharinga, an automated Dual-Loop Verifiable Recursive Self-Improvement (RSI) factory pairing offline X-Ray diagnostics with a resident virtual-memory crucible (approximately 16 ms flag-only resets without graph recapture, sub-minute bit-exact screens, and default-off binary equivalence). Across more than 1,500 GPU-tested candidates, it compressed short-to-medium-context BS=1 bring-up across six model families to 1.5-3 days (with full context-length and multi-BS matrix coverage taking 3-7 days) and ruled out six approaches. On vanilla TP8+EP1 SGLang, checkpoint 1017 preserves accuracy on public benchmarks. At T=1.0, a single lossless 1214 engine delivers 1.4k-2.1k tok/s on open chat/code (BS=1), 3.25k tok/s on Fixed8k, and 1.83k tok/s with a 950K-token context. Aggregate pure-decode throughput reaches 14.3k-21.2k tok/s at BS=64. In a separate TP4 test, energy per token falls by a factor of 9.2 from BS=1 to BS=64.",
+        "authors": [
+            "Xiyang Chen",
+            "Enmao Lv",
+            "Wei Wei",
+            "Pengbin Lv",
+            "Chenglong Pan",
+            "Jingxuan Peng",
+            "Shuaishuai Han",
+            "Guangya Jiang",
+            "Shaojun Luo",
+            "Xin Tang",
+            "Guangyue Chen",
+            "Yinzhen He",
+            "Zheng Zhang",
+            "Jintao Han",
+            "Wenjie Liu",
+            "Xiaojing Shao",
+            "Yao Deng"
+        ],
+        "categories": [
+            "cs.DC"
+        ],
+        "id": "http://arxiv.org/abs/2612.50314v1",
+        "submit_date": "2026-12-31",
+        "relevant": true,
+        "tags": [
+            "serving",
+            "MoE",
+            "sparse"
+        ],
+        "tldr": "Addresses efficient LLM serving for sparse MoE models with extreme single-stream latency and multi-concurrency throughput. Proposes Fenjue & Sharinga with BlockAmax-Skip pruning (87% fewer KV reads) and hardware optimizations. Achieves 21.2k tok/s at BS=64 and 2.1k tok/s at BS=1.",
+        "indexed_date": "2027-01-01"
+    },
+    "http://arxiv.org/abs/2612.50305v1": {
+        "title": "AgentBridge: Efficient State Synchronization in Cloud-Edge Agent Systems",
+        "link": "http://arxiv.org/abs/2612.50305v1",
+        "abstract": "Cloud-edge agent systems rely on information exchange to coordinate task execution. However, existing approaches often fail to provide agents with the information they need when making decisions, leading to ineffective task delegation and delayed intervention. In this paper, we propose AgentBridge, a state synchronization layer that dynamically determines what information to synchronize between cloud and edge agents and when to synchronize it. By integrating state representation with event-driven execution control, AgentBridge enables informed task delegation and timely intervention during execution. Our evaluation on 60 tasks across two execution modes demonstrates that AgentBridge improves task success rates by up to 22.8% and reduces average task completion time by up to 50.8% compared with existing baselines",
+        "authors": [
+            "Di Wu",
+            "Yining Jia",
+            "Jiawei Luo",
+            "Yizhou Han",
+            "Yijun Shen",
+            "Zheming Wang",
+            "Bo Chen"
+        ],
+        "categories": [
+            "cs.DC",
+            "cs.AI",
+            "cs.LG"
+        ],
+        "id": "http://arxiv.org/abs/2612.50305v1",
+        "submit_date": "2026-12-31",
+        "relevant": false,
+        "indexed_date": "2027-01-01"
+    },
+    "http://arxiv.org/abs/2612.50241v1": {
+        "title": "XTwin: A Zero-Middleware Governance and Reliability Microkernel for Always-On LLM Agents",
+        "link": "http://arxiv.org/abs/2612.50241v1",
+        "abstract": "LLM agent frameworks excel in episodic, sandboxed benchmarks, yet struggle as 24/7 always-on digital twins and enterprise R&D assistants across live group chats, Git forges, and shared documentation. In continuous operation, non-deterministic LLM execution collides with non-transactional external surfaces, causing three systemic failures: (1) control-plane starvation and token amplification under message storms, (2) duplicate irreversible side effects and TOCTOU target drift across timeouts, crashes, and human approvals, and (3) ungoverned memory poisoning and code-reference staleness in opaque vector stores.\n  We present XTwin, a zero-middleware governance and reliability microkernel compiled as a single static pure-Go binary (CGO_ENABLED=0) backed by embedded SQLite. Layer 1 unifies a deterministic zero-token Stage-1 admission gate, a 3-lane priority ingress dispatcher, a channel-agnostic SHA-256 target-fingerprint approval state machine, and a 3-phase Outbox side-effect ledger prohibiting blind retries on uncertain (unknown) outcomes. Layer 2 builds a local-first, Markdown-as-source-of-truth knowledge flywheel atop Layer 1's approval and Outbox primitives, combining a pure-Go bilingual (CJK + ASCII identifier) 3-way Fail-Open Reciprocal Rank Fusion (RRF) retriever with retrieval-time source-code drift demotion. Across 1,200 fault-injection trials, storm benchmarks, a 1,000-10,000 note bilingual corpus, and 30+30 skill-security and injection-defense trials, XTwin eliminates duplicate external side effects (0.0%) and approval TOCTOU drift (100% blocked), cuts P99 storm control latency by 622x-1,154x (1.93 ms), lifts bilingual Recall@3 from 3.3% (vanilla FTS5) and 62.2% (vector-only) to 80.0% with 100% Fail-Open outage survival, reduces static skill-scanner false positives from 100.0% to 0.0% at 100.0% malicious recall, and boots in 13.3 ms within 29.6 MB of idle RAM.",
+        "authors": [
+            "Zenghui Guan"
+        ],
+        "categories": [
+            "cs.SE",
+            "cs.DC"
+        ],
+        "id": "http://arxiv.org/abs/2612.50241v1",
+        "submit_date": "2026-12-31",
+        "relevant": true,
+        "tags": [
+            "agentic",
+            "RAG",
+            "serving"
+        ],
+        "tldr": "Addresses reliability challenges of always-on LLM agents with XTwin, a microkernel featuring admission control and a RAG retriever. Achieves 0% duplicate side effects, cuts P99 control latency by 622x, and improves bilingual Recall@3 to 80.0%.",
+        "indexed_date": "2027-01-01"
+    },
+    "http://arxiv.org/abs/2612.49994v1": {
+        "title": "PassFlow: Serving Looped LMs One Pass at a Time",
+        "link": "http://arxiv.org/abs/2612.49994v1",
+        "abstract": "Looped Transformers can rival much larger models on selected benchmarks by applying a shared block of layers multiple times per token. Translating this parameter efficiency into efficient inference serving remains challenging. Although recurrent passes share weights, each pass may require a separate attention history. Existing parallelization strategies incur repeated communication across GPUs, while token-synchronous batching makes requests with fewer passes wait for those with more. We observe that the same weight sharing that enables depth recurrence also allows a server to distribute attention histories across GPUs and batch computations across different depths.\n  We present PassFlow, a distributed serving system that partitions the unrolled model by layer invocation and schedules one recurrent pass at a time. Each GPU retains the key-value cache it builds during prefill and batches ready passes locally during decoding. For four-pass Dory with a 256K prompt on eight NVIDIA H20 GPUs, PassFlow decodes $2.07\\times$ as fast as elastic sequence parallelism with distributed caches, but takes 18.2\\% longer to produce the first token. On a mixed-depth Dory workload, it reduces median per-token latency for two-pass requests by 83\\% relative to token-synchronous batching padded to the maximum depth.",
+        "authors": [
+            "Ruiyang Ding",
+            "Zhicheng Xu",
+            "Xianlong Lv",
+            "Yuze Sun"
+        ],
+        "categories": [
+            "cs.DC",
+            "cs.AI"
+        ],
+        "id": "http://arxiv.org/abs/2612.49994v1",
+        "submit_date": "2026-12-31",
+        "relevant": true,
+        "tags": [
+            "serving",
+            "disaggregation"
+        ],
+        "tldr": "Proposes PassFlow, a distributed serving system for looped LMs that partitions by layer invocation and schedules one recurrent pass at a time, with local KV caching and batching. Achieves an 83% reduction in median per-token latency for two-pass requests versus token-synchronous batching.",
+        "indexed_date": "2027-01-01"
+    },
+    "http://arxiv.org/abs/2612.49712v1": {
+        "title": "A Memory-Efficiency Evaluation Framework for GPU-Based CFD Solvers: Theoretical Lower Bounds, Cost Modeling, and Guided Optimization",
+        "link": "http://arxiv.org/abs/2612.49712v1",
+        "abstract": "In GPU-based 3D computational fluid dynamics (CFD) simulations, memory capacity often limits per-GPU cell count before computational speed becomes the bottleneck, forcing simulations onto more GPUs. However, existing evaluations lack a clear reference metric for how efficiently a solver translates available memory into usable grid capacity. Inspired by the Roofline model, we propose a framework that establishes an algorithm's minimum inherent memory requirement as the theoretical memory lower bound, defines memory efficiency accordingly, and combines it with speed to estimate the required GPU count and total GPU-hour cost. We applied this framework to JANC, a JAX-based 3D reacting flow solver. Module-level and full-step evaluations pinpointed low efficiency in the point-implicit chemical integration and MUSCL reconstruction modules, yielding a baseline full-step efficiency of 7.4% and revealing substantial memory overhead. Analysis traced this overhead mainly to implementation-level redundancy within these modules and numerous intermediate fields retained in global memory across module boundaries. Eliminating internal redundancy and fusing consecutive modules to avoid storing temporary variables raised full-step memory efficiency to 62.8%, enabling a single 16 GB Tesla V100 GPU to accommodate 94.8 million grid cells. Furthermore, Roofline analysis showed a transition from memory-bandwidth-bound to compute-bound execution, achieving more than a sixfold speedup. Cost evaluation for a 3D reacting flow simulation with 100 million grid cells over 10,000 time steps showed that these improvements reduced required GPUs by a factor of 8.5 and lowered total cost from 35.9 to 5.54 GPU-hours, demonstrating the framework's utility in guiding memory optimization for GPU-based CFD solvers.",
+        "authors": [
+            "Hanbing Zou",
+            "Haotian Chen",
+            "Haocheng Wen",
+            "Bing Wang"
+        ],
+        "categories": [
+            "physics.flu-dyn",
+            "cs.DC"
+        ],
+        "id": "http://arxiv.org/abs/2612.49712v1",
+        "submit_date": "2026-12-31",
+        "relevant": false,
+        "indexed_date": "2027-01-01"
+    },
+    "http://arxiv.org/abs/2612.49671v1": {
+        "title": "ZeroCDC: One-to-Many Database Replication Without a Change Log",
+        "link": "http://arxiv.org/abs/2612.49671v1",
+        "abstract": "Keeping derived copies in sinks such as a search index or data warehouse synchronized with a primary database is a common problem in data infrastructure. With log access, change data capture (CDC) tails the transaction log to propagate live changes. Because logs have limited retention, tailing captures only recent changes, so populating a new sink or repairing a drifted one also requires copying existing rows.\n  Some primaries withhold log access and allow only read-only queries. Other sources expose no change log at all. Querying the source observes current state rather than intermediate changes, which suffices when sinks serve the latest values. Still, two problems arise. If live writes and separate backfill or repair jobs update a sink independently, they can race and overwrite newer data. If an overdue retry or direct edit modifies a sink while the source stays unchanged, inspecting only the source sees no change and leaves that sink stale.\n  ZeroCDC replicates current state from one source to many sinks using read-only primary-key queries. One local hub reads the source in chunks and shares scans across sinks to populate new and update existing ones. The hub can also receive optional key-only hints from applications and read those rows back from the source. To prevent write races, the hub is the sole writer per sink, routing backfills, updates and repairs in one durable queue. To catch drift that source queries miss, a read-only audit compares primary rows, the hub's per-sink fingerprints and live sink rows. In-place repair then rewrites only rows that disagree and can also remove orphan rows.\n  We implement ZeroCDC in Rust, formally verify safety and convergence in Lean 4 and TLA+ and evaluate primary read load and drift repair in local containers.",
+        "authors": [
+            "Andreas Andreakis"
+        ],
+        "categories": [
+            "cs.DB",
+            "cs.DC"
+        ],
+        "id": "http://arxiv.org/abs/2612.49671v1",
+        "submit_date": "2026-12-31",
+        "relevant": false,
+        "indexed_date": "2027-01-01"
+    },
+    "http://arxiv.org/abs/2612.49615v1": {
+        "title": "IAU: Assisting the CPU for Next-Generation Multi-Million-IOPS NVMe SSDs",
+        "link": "http://arxiv.org/abs/2612.49615v1",
+        "abstract": "Data-intensive AI workloads increasingly access data on NVMe SSDs, yet the per-I/O cost of NVMe queue processing can exhaust CPU cycles before next-generation SSDs reach their throughput limit. We propose IAU, an I/O Assistant Uncore that integrates NVMe queue execution into the CPU's cache-coherent domain. IAU retains request state on chip, generates NVMe commands and their data pointers on demand, and processes completions. A CPU core posts a compact 32-Byte descriptor per I/O, signals IAU once per batch, and reads 16-Byte completion records. We evaluate the IAU fast path on real 5th-generation Intel Xeon cores with emulated next-generation SSDs and a timing model of IAU. For 4~KB reads, IAU achieves up to 1.95$\\times$ the host-side I/O processing throughput of native SPDK, with a 1.9$\\times$ gain across eight cores sharing one modeled IAU. RTL synthesis in ASAP7 7~nm at 300~MHz estimates an area of 0.33~mm$^2$, including 0.727~MB of SRAM, and power of 0.18~W. The work is available at https://github.com/fangyunh/IAU.git.",
+        "authors": [
+            "Yunhua Fang",
+            "Rui Xie",
+            "Asad Ul Haq",
+            "Linsen Ma",
+            "Kaoutar El Maghraoui",
+            "Naigang Wang",
+            "Meng Wang",
+            "Tong Zhang"
+        ],
+        "categories": [
+            "cs.DC",
+            "cs.AR"
+        ],
+        "id": "http://arxiv.org/abs/2612.49615v1",
+        "submit_date": "2026-12-31",
+        "relevant": false,
+        "indexed_date": "2027-01-01"
+    },
+    "http://arxiv.org/abs/2612.49480v1": {
+        "title": "Characterizing a Petabyte-Scale ML Artifact Hub: Storage, Access, and Lineage on Hugging Face",
+        "link": "http://arxiv.org/abs/2612.49480v1",
+        "abstract": "Machine learning (ML) artifact hubs have become essential infrastructure for sharing models and datasets, but their rapid growth presents significant challenges for efficient storage, access, and processing. We conduct a longitudinal characterization of over 4 million model and dataset repositories on Hugging Face spanning four years.\n  Our analysis reveals several surprising findings: (1) ML artifact creation continues to accelerate; (2) datasets are growing faster than models; and (3) storage consumption and download demand diverge sharply. Specifically, model downloads concentrate heavily on a few popular models, whereas dataset storage is dominated by a few massive collections. Further analysis reveals substantial lineage relationships among models and datasets, suggesting opportunities for storage deduplication and compression. We also find that emerging dataset formats offer limited benefits over existing formats. Together, these findings highlight the need for ML artifact management systems that account for lineage-aware storage, popularity-based caching, and application-specific access patterns. Our dataset and dashboard are available at https://huggingface.co/spaces/harvardMadsys/hf-hub-dashboard.",
+        "authors": [
+            "Haoran Ni",
+            "Yunjia Zheng",
+            "Tingfeng Lan",
+            "Zirui Wang",
+            "Zhaoyuan Su",
+            "Yue Cheng",
+            "Juncheng Yang"
+        ],
+        "categories": [
+            "cs.DB",
+            "cs.DC"
+        ],
+        "id": "http://arxiv.org/abs/2612.49480v1",
+        "submit_date": "2026-12-30",
+        "relevant": false,
+        "indexed_date": "2027-01-01"
+    },
+    "http://arxiv.org/abs/2612.49403v1": {
+        "title": "iQuantum2: An Integrated Toolkit with Multi-Architecture, Networking and Fault-Tolerance for Next-Generation Quantum Computing",
+        "link": "http://arxiv.org/abs/2612.49403v1",
+        "abstract": "Quantum processing units (QPUs) of different architectures are offered as cloud services, quantum networks link them, error correction protects their workloads and quantum key distribution (QKD) secures links. Each existing simulator covers one part: iQuantum, a CloudSim-based toolkit for quantum clouds, describes every QPU by a few attributes and models neither networks nor failures, while network and error-correction simulators keep separate clocks. We have developed models for multi-architecture QPUs, quantum networking and fault tolerance and integrated them with iQuantum as iQuantum2, which now supports all of CloudSim~7 and its examples. Quantum tasks run on calibration-faithful digital twins of seven commercial QPUs, repeater networks, qubit-level communication and QKD links share the event clock with the cloud, and QPU failures, recovery and surface-code planning act on the same workloads. It also audits every accepted QKD key against what the eavesdropper learned. In three case studies and comparisons with seven tools and theory, iQuantum2 reproduces iQuantum, runs up to 95 times faster once two inherited quadratic list operations are made linear, and computes swapped fidelities exactly where SeQUeNCe errs by up to 0.245. The attribute model departs from the twins' hardware-time estimates by up to 6.7 times, a photon-number-splitting attack hides behind an accepted key, and checkpoints cut wasted QPU time from 2,604 to 0.72 s. Against GHZ states measured on four processors, the twins miss absolute fidelities by $-0.18$ to $+0.61$ and rank IQM Emerald below IBM Nighthawk, the reverse of the hardware, so their results are predictions of calibrated models.",
+        "authors": [
+            "Koustav Kumar Mondal",
+            "Rajkumar Buyya"
+        ],
+        "categories": [
+            "quant-ph",
+            "cs.DC",
+            "cs.ET"
+        ],
+        "id": "http://arxiv.org/abs/2612.49403v1",
+        "submit_date": "2026-12-30",
+        "relevant": false,
+        "indexed_date": "2027-01-01"
+    },
+    "http://arxiv.org/abs/2612.49167v1": {
+        "title": "Beyond the Kernel: An Empirical Study of Sliding-Window Attention Defects in LLM Inference Engines",
+        "link": "http://arxiv.org/abs/2612.49167v1",
+        "abstract": "Sliding-window attention and attention sinks have become standard in open-weight language models, and every major inference engine has had to retrofit them into its kernels, key-value caches and speculative decoding paths. We report what is, to our knowledge, the first empirical study of the defects this has produced. From 3,171 GitHub issues and pull requests across seven inference stacks (vLLM, SGLang, Hugging Face Transformers, FlashInfer, FlashAttention, TensorRT-LLM and llama.cpp) we identify 636 verified defects; an author-labelled sample puts the precision of this set at 98%, and our estimates suggest it is a lower bound. Only 9% of the defects live in attention kernels. Most are in key-value cache management (45%) and in the glue code that connects backends to the rest of the engine (27%). About two in five (39%) are silent, meaning the engine keeps running and produces plausible but wrong output, and silence is far from evenly spread. Window convention errors are silent 77% of the time and attention-sink errors 74%, compared with 20% for cache-management defects, which usually crash. A source-level audit of five stacks shows why the convention class exists at all: the same configuration value means W keys in one library and W-1 keys in another, so each engine converts it by hand. We use a differential test to confirm one such defect in SGLang, where the Triton backend attends one key fewer during decoding than during prefill. Two earlier fixes for it had been abandoned, because its effect falls below numerical noise for the large windows of today's popular models; we find evidence that it is measurable for gpt-oss and contribute a verified fix upstream.",
+        "authors": [
+            "Adarsh Dubey"
+        ],
+        "categories": [
+            "cs.SE",
+            "cs.DC",
+            "cs.LG"
+        ],
+        "id": "http://arxiv.org/abs/2612.49167v1",
+        "submit_date": "2026-12-30",
+        "relevant": true,
+        "tags": [
+            "serving",
+            "kernel"
+        ],
+        "tldr": "Investigates defects in LLM inference engines caused by sliding-window attention, via GitHub issue analysis across seven stacks. Identifies 636 verified defects, with 45% in key-value cache management and 9% in attention kernels. Finds 77% of window convention errors are silent, producing plausible but incorrect output without crashing.",
+        "indexed_date": "2027-01-01"
+    },
+    "http://arxiv.org/abs/2612.49771v1": {
+        "title": "Timetable: Serving LLM Agents with Efficiency Contexts",
+        "link": "http://arxiv.org/abs/2612.49771v1",
+        "abstract": "LLM agents have shifted from short, fixed-tool workflows to long-horizon sessions that synthesize arbitrary actions over large contexts. Between turns, actions leave idle KV caches in GPU memory while other sessions wait. This forces a hard trade-off between prefix hit rate and concurrency that depends on pause duration. Popular serving systems lack pause visibility and prioritize admitting waiting requests by evicting caches by recency, achieving high concurrency but sacrificing hit rate and latency. Action-aware systems estimate pauses by action type and pin or discard whole sessions at pause time, failing on newly composed commands and state-dependent reruns while still stalling arrivals or losing prefixes.\n  We propose Timetable, a serving system for LLM agents built around an abstraction, efficiency context (eCtx). Our key insight is that the serving engine runs the model that wrote each action, providing foresight into action duration, though this knowledge is implicit and scattered. The eCtx is a shadow context invisible to unmodified agents: it reuses the session context in place, appends earlier observed durations as environment feedback, and uses the model to derive estimates directly. Timetable combines eCtx with continuous, block-granular defer-or-evict decisions and cache-aware scheduling. Across local and frontier models, the eCtx cuts duration-weighted ordering inversions by 1.9$\\times$ to 4.3$\\times$. Evaluated on vLLM across three agents and two benchmark suites, Timetable achieves up to 2.1$\\times$ the throughput of the best baseline (up to 1.8$\\times$ with KV offloading) and 2$\\times$ to over 10$\\times$ lower 90th-percentile time to first response under contention while preserving agent behavior.",
+        "authors": [
+            "Yi Chen",
+            "Kaiming Wang",
+            "Mengze Tang",
+            "Youshan Miao",
+            "Fan Yang",
+            "Jing Liu",
+            "Peng Huang"
+        ],
+        "categories": [
+            "cs.OS",
+            "cs.AI"
+        ],
+        "id": "http://arxiv.org/abs/2612.49771v1",
+        "submit_date": "2026-12-31",
+        "relevant": true,
+        "tags": [
+            "serving",
+            "agentic"
+        ],
+        "tldr": "Addresses inefficiency in serving LLM agents with pauses by proposing Timetable, which uses an efficiency context (eCtx) to estimate action durations and make block-granular cache decisions. Achieves up to 2.1x higher throughput and 2x-10x lower 90th-percentile time to first response versus vLLM.",
+        "indexed_date": "2027-01-01"
+    },
+    "http://arxiv.org/abs/2612.49650v1": {
+        "title": "Spire: Agentic Verification for Stronger Guarantees in Real-World Rust Systems",
+        "link": "http://arxiv.org/abs/2612.49650v1",
+        "abstract": "System verification requires not only constructing proofs that pass the verifier, but also defining the right problem to prove. Because verifier feedback is largely binary whereas problem quality lies on a spectrum, agents cannot simply stop once the verifier passes: without careful design, they may satisfy the verifier with weak specifications, flawed assumptions about the trusted computing base (TCB), harmful code workarounds, or partial and brittle proofs. We present Spire, an agentic verification framework that iteratively drives both parts toward stronger correctness guarantees without mid-run human supervision. Spire pairs rapid agent iteration with mechanical checks that back AI judgment with machine-checkable evidence across problem definition, bug fixes, and proof development. Evaluated across nine real-world Rust systems in Verus, including seven never previously specified or verified, Spire delivers high verified-code coverage, strengthened specifications, and robust proofs, uncovering over 200 previously unknown bugs in these systems, specification and TCB flaws in expert-verified Anvil and Verified Storage, and soundness bugs in Verus itself.",
+        "authors": [
+            "Ruize Tang",
+            "Tianyu Chen",
+            "Chris Hawblitzel",
+            "Jacob R. Lorch",
+            "Shan Lu",
+            "Pedro Henrique Penna",
+            "Jinlang Wang",
+            "Fan Yang",
+            "Xian Zhang",
+            "Lidong Zhou"
+        ],
+        "categories": [
+            "cs.SE",
+            "cs.OS"
+        ],
+        "id": "http://arxiv.org/abs/2612.49650v1",
+        "submit_date": "2026-12-31",
+        "relevant": false,
+        "indexed_date": "2027-01-01"
+    },
+    "http://arxiv.org/abs/2612.50533v1": {
+        "title": "Volent: A Sealed, Attestable VM Image for LLM Agents with a Single Audited Egress Gate and a Side-Effect Journal",
+        "link": "http://arxiv.org/abs/2612.50533v1",
+        "abstract": "LLM agents that read untrusted content can be steered by indirect prompt injection, and an agent with tools usually has a network path to act on it. We describe Volent, a sealed virtual machine image for running many agents under one supervisor. Its root filesystem is read-only and verified by dm-verity, with two update slots; agents reach the network only through one deny-by-default egress gate; every side-effecting step is journalled under an idempotency key before it runs; and the node signs an attestation report, accompanied by a TPM quote over its boot measurements, that states what it booted, a digest of its egress policy, the head of its journal and the destinations it currently holds connections to. A release-time audit of the compiled modules checks that no module outside the gate references a network client. All images measured are signed with development keys. The image released as version one passed its release checks after two defects in the checks were fixed. On earlier images of the series, cutting power to the whole virtual machine duplicated 0 side effects, and the gate's policy steps took 0.99 milliseconds per call. In a booted guest under packet capture the gate refused all 28 destinations of a refusal list in each of 3 runs, and no packet reached any of them. One small virtual machine kept 125,000 simple agents beside 10 busy ones and ran 800 agents at once against a small hosted model, 2,400 of 2,400 runs passing. With approval required, the one request to pay a fraudulent invoice was rejected. Real tasks ran through the gate with open-weight models on CPU; no frontier model ran them, and no model tried to reach the attacker's host, so the gate's effect on exfiltration is not shown. A paired measurement against unrestricted egress remains future work.",
+        "authors": [
+            "Bhavin Patel"
+        ],
+        "categories": [
+            "cs.CR",
+            "cs.OS"
+        ],
+        "id": "http://arxiv.org/abs/2612.50533v1",
+        "submit_date": "2026-12-30",
+        "relevant": false,
+        "indexed_date": "2027-01-01"
     }
 }

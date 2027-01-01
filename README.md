@@ -3,7 +3,7 @@
 
 # Daily Arxiv Papers (LMSys)
 
-![Static Badge](https://img.shields.io/badge/total_papers-4231-blue?logo=gitbook)
+![Static Badge](https://img.shields.io/badge/total_papers-4239-blue?logo=gitbook)
 ![Static Badge](https://img.shields.io/badge/update-2027.01.01-red?logo=fireship)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.DC-green)](https://arxiv.org/list/cs.DC/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.OS-green)](https://arxiv.org/list/cs.OS/recent)
@@ -24,6 +24,24 @@
 **🔖TAGS**:`serving` `training` `offline` `thinking` `RL` `MoE` `RAG` `video` `multi-modal` `sparse` `quantization` `offloading` `hardware` `storage` `kernel` `diffusion` `agentic` `edge` `networking`
 
 ---
+### 2027-01-01
+* `serving` `MoE` `disaggregation` [Tangra: Adaptive Bidirectional Activation Compression for Attention-FFN Disaggregated MoE Serving](http://arxiv.org/abs/2612.50965v1)
+  > **TL;DR**: Addresses latency in MoE serving with attention-FFN disaggregation via activation compression. Introduces Tangra with Riptide codec and rate controller for adaptive bidirectional precision selection, reducing median token latency by up to 2.2x vs BF16 with minimal quality impact.
+* `MoE` `serving` `quantization` [MXFP4-BP211: Zero-Overhead Progressive Bit-Plane Decomposition for Per-Request Precision Scaling on Unified-Memory Blackwell MoEs](http://arxiv.org/abs/2612.50342v1)
+  > **TL;DR**: Addresses bandwidth-precision tradeoffs in unified-memory MoE serving. Proposes MXFP4-BP211, a zero-overhead bit-plane decomposition enabling per-request 2/3/4-bit precision. Achieves +64.9% prefill speed in balanced mode versus baseline while maintaining lossless recovery.
+* `serving` `multi-modal` `agentic` [Fast Tokens, Slow Agents: Diagnosing and Eliminating Harness Bottlenecks in Visual-Feedback Coding Agents](http://arxiv.org/abs/2612.50341v1)
+  > **TL;DR**: Investigates bottlenecks in visual-feedback agent systems caused by harness inefficiencies and image processing. Proposes a lossless two-stage serving fix to restore cache hit rates and reduce TTFT. Achieves 2.94× lower mean TTFT per call and 4.66× reduction in cumulative TTFT.
+* `serving` `MoE` `sparse` [Fenjue & Sharinga: Dual-Loop Verifiable Recursive Self-Improvement for Extreme Single-Stream and Multi-Concurrency LLM Serving](http://arxiv.org/abs/2612.50314v1)
+  > **TL;DR**: Addresses efficient LLM serving for sparse MoE models with extreme single-stream latency and multi-concurrency throughput. Proposes Fenjue & Sharinga with BlockAmax-Skip pruning (87% fewer KV reads) and hardware optimizations. Achieves 21.2k tok/s at BS=64 and 2.1k tok/s at BS=1.
+* `agentic` `RAG` `serving` [XTwin: A Zero-Middleware Governance and Reliability Microkernel for Always-On LLM Agents](http://arxiv.org/abs/2612.50241v1)
+  > **TL;DR**: Addresses reliability challenges of always-on LLM agents with XTwin, a microkernel featuring admission control and a RAG retriever. Achieves 0% duplicate side effects, cuts P99 control latency by 622x, and improves bilingual Recall@3 to 80.0%.
+* `serving` `disaggregation` [PassFlow: Serving Looped LMs One Pass at a Time](http://arxiv.org/abs/2612.49994v1)
+  > **TL;DR**: Proposes PassFlow, a distributed serving system for looped LMs that partitions by layer invocation and schedules one recurrent pass at a time, with local KV caching and batching. Achieves an 83% reduction in median per-token latency for two-pass requests versus token-synchronous batching.
+* `serving` `kernel` [Beyond the Kernel: An Empirical Study of Sliding-Window Attention Defects in LLM Inference Engines](http://arxiv.org/abs/2612.49167v1)
+  > **TL;DR**: Investigates defects in LLM inference engines caused by sliding-window attention, via GitHub issue analysis across seven stacks. Identifies 636 verified defects, with 45% in key-value cache management and 9% in attention kernels. Finds 77% of window convention errors are silent, producing plausible but incorrect output without crashing.
+* `serving` `agentic` [Timetable: Serving LLM Agents with Efficiency Contexts](http://arxiv.org/abs/2612.49771v1)
+  > **TL;DR**: Addresses inefficiency in serving LLM agents with pauses by proposing Timetable, which uses an efficiency context (eCtx) to estimate action durations and make block-granular cache decisions. Achieves up to 2.1x higher throughput and 2x-10x lower 90th-percentile time to first response versus vLLM.
+
 ### 2027-01-01
 * `serving` `quantization` `kernel` [GGUFlash: An Inference Engine for Fast, Lossless Speculative Decoding of Quantized GGUF LLMs](http://arxiv.org/abs/2612.48743v1)
   > **TL;DR**: Addresses memory-bandwidth bottlenecks and output corruption risks in speculative decoding for quantized GGUF LLMs. Proposes GGUFlash, a CUDA inference engine with INT8 weight repacking, row-invariant reductions, and state rollback. Achieves 2.96-6.21x speedup over plain llama.cpp with 100% token-identical outputs.
