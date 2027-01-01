@@ -3,8 +3,8 @@
 
 # Daily Arxiv Papers (LMSys)
 
-![Static Badge](https://img.shields.io/badge/total_papers-4217-blue?logo=gitbook)
-![Static Badge](https://img.shields.io/badge/update-2026.12.30-red?logo=fireship)
+![Static Badge](https://img.shields.io/badge/total_papers-4231-blue?logo=gitbook)
+![Static Badge](https://img.shields.io/badge/update-2027.01.01-red?logo=fireship)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.DC-green)](https://arxiv.org/list/cs.DC/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.OS-green)](https://arxiv.org/list/cs.OS/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.LG-green)](https://arxiv.org/list/cs.LG/recent)
@@ -24,6 +24,36 @@
 **🔖TAGS**:`serving` `training` `offline` `thinking` `RL` `MoE` `RAG` `video` `multi-modal` `sparse` `quantization` `offloading` `hardware` `storage` `kernel` `diffusion` `agentic` `edge` `networking`
 
 ---
+### 2027-01-01
+* `serving` `quantization` `kernel` [GGUFlash: An Inference Engine for Fast, Lossless Speculative Decoding of Quantized GGUF LLMs](http://arxiv.org/abs/2612.48743v1)
+  > **TL;DR**: Addresses memory-bandwidth bottlenecks and output corruption risks in speculative decoding for quantized GGUF LLMs. Proposes GGUFlash, a CUDA inference engine with INT8 weight repacking, row-invariant reductions, and state rollback. Achieves 2.96-6.21x speedup over plain llama.cpp with 100% token-identical outputs.
+* `scaling` [AIGENT: AI Governance Enforcement via Non-Invasive Classification of Machine Learning Workloads](http://arxiv.org/abs/2612.48724v1)
+  > **TL;DR**: Proposes AIGENT for non-invasive classification of ML workloads using host-level telemetry to infer properties like LLM vs. non-LLM. Combines feature selection and Conformer temporal modeling. Achieves 99.84% accuracy and reduces aggregate workload execution time by 3.59% via scheduling-aware placement.
+* `serving` `agentic` `offloading` [Token Arbitrage: Asymmetric Test-Time Scaling for an Efficient Agentic Serving System](http://arxiv.org/abs/2612.48596v1)
+  > **TL;DR**: Proposes TokenArb, a serving system that reduces agentic task costs by asymmetrically offloading decoding from frontier to small models during inference without training. Achieves 34-65% lower cost per task and 1.4-2.9x more solved tasks per dollar via parallel small-model generation.
+* `video` `quantization` `kernel` [SLA-IF: Low-Precision Sparse-Linear Attention for Video Generation](http://arxiv.org/abs/2612.48284v1)
+  > **TL;DR**: SLA-IF reduces video generation latency by optimizing sparse-linear attention and linear layers for low-precision (INT8/MXFP8) GPUs. Its kernel shares keys/values and quantization metadata across queries, and fuses operations, achieving 2.79× speedup (7.78s vs 21.70s) for an 81-frame video.
+* `serving` `agentic` [AgentSession: A Session Protocol for Low-Overhead LLM Agent Serving](http://arxiv.org/abs/2612.48137v1)
+  > **TL;DR**: Addresses high overhead in LLM agent serving due to independent request processing per turn. Introduces AgentSession, a session protocol enabling delta updates, context leasing, and suffix splicing. Reduces median TTFT by 35.1% and client wire traffic by 72.2x.
+* `serving` `kernel` `quantization` [WaveFit: Wave-Aware Split Selection for INT4 KV-Cache Decode Attention](http://arxiv.org/abs/2612.48034v1)
+  > **TL;DR**: Proposes WaveFit, an INT4 decode attention kernel with wave-aware split selection to optimize GPU parallelism for mixed-sequence batches. Achieves 2.87x median kernel speedup and 3.89 TB/s KV bandwidth (vs 1.56 TB/s) versus FOSCAR.
+* `serving` `disaggregation` `agentic` [Closed-Loop Routing and Reuse-Value KV Cache Management for Disaggregated Agentic LLM Serving](http://arxiv.org/abs/2612.48021v1)
+  > **TL;DR**: Jointly optimizes KV cache routing and retention for agentic LLMs in disaggregated clusters via closed-loop policies with TTFT cost modeling. Achieves 1.33x-1.82x higher throughput versus least-loaded dispatch and 41-54% fewer cross-node KV reads than greedy routing.
+* `offloading` `serving` [GhostCake: Your GPU Doesn't Need the Recurrent State](http://arxiv.org/abs/2612.47987v1)
+  > **TL;DR**: Addresses GPU memory bottlenecks in LLM serving caused by large sparse attention states. Proposes GhostCake, a system that offloads recurrent state updates to CPU threads via compiled GPU kernel derivation. Achieves 4.5x higher decoding throughput on SDM models.
+* `serving` `disaggregation` [GenNova: Compute--State Disaggregation for Efficient LLM Serving](http://arxiv.org/abs/2612.47964v1)
+  > **TL;DR**: Addresses memory and throughput inefficiencies in multi-turn LLM serving. Proposes compute-state disaggregation to independently schedule computation and state maintenance, implemented in GenNova. Improves throughput by geometric-mean factors of 1.33× at 64 sessions compared to baseline.
+* `serving` `RAG` `scaling` [ReTempo: Deadline-Aware RAG Serving with Shared Retrieval over Evolving Knowledge Bases](http://arxiv.org/abs/2612.47942v1)
+  > **TL;DR**: Addresses deadline-aware RAG serving over evolving knowledge bases to reduce latency and improve on-time responses. Introduces ReTempo, optimizing shared retrieval with CPU/DPU partitioning, prediction-based scheduling, and admission control. Achieves 1.76x average end-to-end speedup and raises on-time answer rate from 39.9% to 56.1%.
+* `serving` `multi-modal` `scaling` [Characterizing and Predicting Stage Contention in Heterogeneous Vision-Language-Action Serving](http://arxiv.org/abs/2612.47940v1)
+  > **TL;DR**: Characterizes stage contention in heterogeneous VLA serving. Proposes ROCADE, which predicts slowdowns via calibration and performs priority-aware scheduling across GPUs. Serves 2.62× more robots with SLO compliance.
+* `sparse` `kernel` `agentic` [BrowSA: Semantic Aware Sparse Attention for Web Agents with KV cache packing](http://arxiv.org/abs/2612.47797v1)
+  > **TL;DR**: Addresses inefficient attention in web agent inference by exploiting semantic boundaries. BrowSA selects and ranks chunks based on HTML structure, then packs them into KV pages for efficient kernel fetching. Reduces decode attention latency by up to 68% compared to dense attention while maintaining task success.
+* `serving` `scaling` `edge` [Toward Reliable RAN and Unthrottled LLM Serving for AI-and-RAN](http://arxiv.org/abs/2612.47705v1)
+  > **TL;DR**: Addresses GPU resource contention between cellular PHY processing and LLM serving in edge networks. Proposes Glare with decoupled memory contexts and sub-slot LLM execution to eliminate switching overhead and enable adaptive SM allocation. Achieves 99.999% PHY reliability and 3.85× higher LLM throughput.
+* `serving` `offloading` `agentic` [Elastic Unified-Memory Co-Packing: Bidirectional KV-Sandbox Slab Swapping and Lifecycle-Aware Admission for Local AI Agent Fleets](http://arxiv.org/abs/2612.47674v1)
+  > **TL;DR**: Addresses static KV cache allocation causing memory waste in agent fleets. CoPack implements elastic KV slab swapping, disk spill with cache bypass, and admission control. Reduces KV disk reads 83.3%-90.8% and cuts p95 latency 11.2x while meeting SLOs under overload.
+
 ### 2026-12-30
 * `serving` `edge` `scaling` [ARISE: AI-RAN Infrastructure Sharing and Elastic Orchestration](http://arxiv.org/abs/2612.47152v1)
   > **TL;DR**: Addresses efficient GPU sharing for co-located RAN and AI workloads without degrading reliability. Proposes ARISE, an orchestration framework with isolation-aware multiplexing and energy-efficient resource allocation. Achieves 6.3x larger KV cache for LLM, supports 64 concurrent users (vs baseline 16) and reduces power by 28-44%.
